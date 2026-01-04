@@ -22,7 +22,7 @@ import MovieUpload from "./pages/MovieUpload";
 import Movies from "./pages/Movies.jsx";
 import SearchBar from "./pages/SearchBar";
 
-//import SplashScreen from "./pages/SplashScreen";
+import SplashScreen from "./pages/SplashScreen";
 
 
 // images
@@ -124,7 +124,7 @@ function App() {
         };
 
         fetchSeries();
-    }, []);
+    }, [showSplash]);
 
     // =====================
     // FETCH POPULAR TRAILERS
@@ -147,7 +147,7 @@ function App() {
             }
         };
         fetchPopular();
-    }, []);
+    }, [showSplash]);
 
 // =====================
 // FETCH LATEST MOVIES
@@ -169,7 +169,7 @@ function App() {
         };
 
         fetchMovies();
-    }, []);
+    }, [showSplash]);
 
 
     // =====================
@@ -259,7 +259,7 @@ function App() {
         };
 
         fetchFeaturedTrailers();
-    }, []);
+    }, [showSplash]);
 
 // cycle every 8 seconds
     useEffect(() => {
