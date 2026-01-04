@@ -524,3 +524,35 @@ body {
 
   .content-container { margin-left: 20px; }
 }
+/* =============================
+   NAVBAR MOBILE FIX
+============================= */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 15px;
+  }
+
+  .logo {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .profile-container {
+    gap: 8px;
+  }
+
+  .profile-picture {
+    width: 28px;
+    height: 28px;
+  }
+
+  .toggle {
+    width: 34px;
+    height: 18px;
+  }
+
+  .toggle-ball {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -22,7 +22,7 @@ import MovieUpload from "./pages/MovieUpload";
 import Movies from "./pages/Movies.jsx";
 import SearchBar from "./pages/SearchBar";
 
-import SplashScreen from "./pages/SplashScreen";
+ import SplashScreen from "./pages/SplashScreen";
 
 
 // images
