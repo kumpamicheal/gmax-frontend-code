@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import "./index.css";
-import { faBars, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faSearch,
@@ -9,6 +8,7 @@ import {
     faUsers,
     faBookmark,
     faTv,
+    faBars,
     faHourglassStart,
     faShoppingCart,
 } from "@fortawesome/free-solid-svg-icons";
