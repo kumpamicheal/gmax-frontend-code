@@ -313,7 +313,12 @@ function App() {
             <div className="navbar">
                 <div className="navbar-container">
 
-                    <h1 className="logo">G-MAX</h1>
+                    {/* LEFT */}
+                    <div className="navbar-left">
+                        <h1 className="logo">G-MAX</h1>
+                    </div>
+
+                    {/* CENTER (DESKTOP MENU) */}
                     <ul className="menu-list">
                         <li
                             className={activePage === "home" ? "menu-list-item active" : "menu-list-item"}
@@ -321,94 +326,80 @@ function App() {
                         >
                             Home
                         </li>
+
                         <li
                             className={activePage === "movies" ? "menu-list-item active" : "menu-list-item"}
                             onClick={() => setActivePage("movies")}
                         >
                             Movies
                         </li>
+
                         <li
                             className={activePage === "series" ? "menu-list-item active" : "menu-list-item"}
                             onClick={() => setActivePage("series")}
                         >
                             Series
                         </li>
+
                         <li className="menu-list-item">Popular</li>
                         <li className="menu-list-item">Trends</li>
                     </ul>
 
-
-                    <div className="profile-wrapper">
-                        <div
-                            className="profile-container"
-                            onClick={() => setShowProfileMenu(!showProfileMenu)}
-                            style={{ cursor: "pointer" }}
-                        >
-                            <img src={profile} className="profile-picture" alt="profile" />
-                            <span className="profile-text">Profile</span>
-
-                            <FontAwesomeIcon
-                                icon={faChevronRight}
-                                className={`profile-arrow ${showProfileMenu ? "open" : ""}`}
-                            />
-
+                    {/* RIGHT */}
+                    <div className="navbar-right">
+                        <div className="profile-wrapper">
                             <div
-                                className="toggle"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setDark(!dark);
-                                }}
+                                className="profile-container"
+                                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                                style={{ cursor: "pointer" }}
                             >
-                                <div className={dark ? "toggle-ball active" : "toggle-ball"}></div>
+                                <img src={profile} className="profile-picture" alt="profile" />
+                                <span className="profile-text">Profile</span>
+
+                                <FontAwesomeIcon
+                                    icon={faChevronRight}
+                                    className={`profile-arrow ${showProfileMenu ? "open" : ""}`}
+                                />
+
+                                <div
+                                    className="toggle"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        setDark(!dark);
+                                    }}
+                                >
+                                    <div className={dark ? "toggle-ball active" : "toggle-ball"}></div>
+                                </div>
                             </div>
+
+                            {showProfileMenu && (
+                                <div className="profile-dropdown">
+                                    <div
+                                        className="profile-dropdown-item"
+                                        onClick={() => {
+                                            setActivePage("upload-series");
+                                            setShowProfileMenu(false);
+                                        }}
+                                    >
+                                        Upload Series
+                                    </div>
+
+                                    <div
+                                        className="profile-dropdown-item"
+                                        onClick={() => {
+                                            setActivePage("upload-movie");
+                                            setShowProfileMenu(false);
+                                        }}
+                                    >
+                                        Upload Movie
+                                    </div>
+                                </div>
+                            )}
                         </div>
-
-                        {showProfileMenu && (
-                            <div className="profile-dropdown">
-                                <div
-                                    className="profile-dropdown-item"
-                                    onClick={() => {
-                                        setActivePage("upload-series");
-                                        setShowProfileMenu(false);
-                                    }}
-                                >
-                                    Upload Series
-                                </div>
-
-                                <div
-                                    className="profile-dropdown-item"
-                                    onClick={() => {
-                                        setActivePage("upload-movie");
-                                        setShowProfileMenu(false);
-                                    }}
-                                >
-                                    Upload Movie
-                                </div>
-                            </div>
-                        )}
                     </div>
 
                 </div>
             </div>
-            {showSearch && (
-                <div
-                    className="search-backdrop"
-                    onClick={() => setShowSearch(false)}
-                >
-                    <div
-                        className="featured-search-overlay"
-                        ref={searchRef}
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <SearchBar
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search movies or series..."
-                        />
-                    </div>
-                </div>
-            )}
-
 
 
             {/* CONTENT */}
