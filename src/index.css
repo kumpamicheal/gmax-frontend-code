@@ -471,7 +471,6 @@ body {
   transform: scale(1.05);
 }
 
-/* ICON INSIDE BUTTON (IF ANY) */
 .navbar-button .button-icon {
   margin-left: 6px;
   transition: transform 0.3s ease;
@@ -563,11 +562,13 @@ body {
     padding: 0 15px;
     flex-wrap: wrap; /* allow items to wrap */
     justify-content: space-between;
+    align-items: center;
   }
 
   .logo {
-    font-size: 22px;
+    font-size: 18px; /* SHRUNK LOGO FOR MOBILE */
     white-space: nowrap;
+    flex-shrink: 1;  /* allow logo to shrink if needed */
   }
 
   .menu-list {
@@ -576,12 +577,14 @@ body {
 
   .menu-button {
     display: block;
+    flex-shrink: 0; /* prevent shrinking */
   }
 
   .profile-container {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0; /* prevent shrinking */
   }
 
   .profile-picture {
@@ -599,7 +602,6 @@ body {
     height: 16px;
   }
 
-  /* Mobile menu full-width fix */
   .mobile-menu {
     width: 100%;
     top: 50px;
