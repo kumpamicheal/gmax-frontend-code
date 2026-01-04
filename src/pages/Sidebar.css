@@ -1,0 +1,77 @@
+/* ===============================
+   MOBILE SIDEBAR (TEXT ONLY)
+   =============================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;              /* hidden by default */
+    width: 260px;
+    height: 100vh;
+    background-color: #0f0f0f; /* Netflix-style dark */
+    color: #ffffff;
+    padding-top: 72px;        /* space for navbar */
+    transition: left 0.3s ease;
+    z-index: 2000;
+}
+
+/* When sidebar is open */
+.sidebar.open {
+    left: 0;
+}
+
+/* Menu list */
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Menu items */
+.sidebar-menu li {
+    padding: 18px 26px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Hover / tap feedback */
+.sidebar-menu li:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Active page style (optional, future-proof) */
+.sidebar-menu li.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===============================
+   BACKDROP (click outside to close)
+   =============================== */
+
+.sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1500;
+}
+
+/* ===============================
+   RESPONSIVE BEHAVIOR
+   =============================== */
+
+/* Hide sidebar on larger screens */
+@media (min-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar-backdrop {
+        display: none;
+    }
+}

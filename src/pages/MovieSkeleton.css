@@ -1,0 +1,32 @@
+/* Scoped ONLY to movies page */
+
+.movies-page-skeleton {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1f1f1f;
+}
+
+.movies-page-skeleton-poster {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+            90deg,
+            #1f1f1f 25%,
+            #2a2a2a 37%,
+            #1f1f1f 63%
+    );
+    background-size: 400% 100%;
+    animation: movies-skeleton-loading 1.4s ease infinite;
+}
+
+@keyframes movies-skeleton-loading {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}

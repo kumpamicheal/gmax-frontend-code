@@ -1,0 +1,130 @@
+/* Movies.css */
+.movies-list-page {
+    padding: 20px;
+    color: #fff;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.movies-page-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* 🔽 slightly smaller min width */
+    gap: 20px;
+    width: 100%;
+}
+
+/* Each movie item */
+.movies-page-item {
+    background: none;
+}
+
+/* Poster container */
+.movies-page-poster-container {
+    position: relative;
+    width: 100%;
+    max-width: 220px; /* 🔒 prevent oversized posters, like series */
+    aspect-ratio: 2/3;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    background: none;
+}
+
+.movies-page-poster-container:hover {
+    transform: scale(1.03);
+}
+
+/* IMAGE */
+.movies-page-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: none;
+}
+
+/* CENTER WATCH BUTTON */
+.movies-page-watch-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.movies-page-poster-container:hover .movies-page-watch-overlay {
+    opacity: 1;
+}
+
+.movies-page-watch-button {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border: 2px solid #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.movies-page-watch-button:hover {
+    transform: scale(1.08);
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.movies-page-meta-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 8px 10px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1));
+    text-align: center;
+    z-index: 1;
+}
+
+.movies-page-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.movies-page-description {
+    font-size: 0.7rem;
+    color: #ddd;
+    margin: 0;
+    line-height: 1.2;
+    max-height: 36px;
+    overflow: hidden;
+}
+
+/* Movie release year */
+.movie-year {
+    display: block;
+    font-size: 0.7rem;
+    color: #bbb;
+    margin-bottom: 4px;
+}
+
+/* Movie VJ */
+.movie-vj {
+    font-size: 0.65rem;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .movies-page-list {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* smaller posters on mobile */
+        gap: 12px;
+    }
+
+    .movies-page-poster-container {
+        max-width: 160px; /* smaller width on mobile */
+    }
+}

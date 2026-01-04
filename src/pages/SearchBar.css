@@ -1,0 +1,30 @@
+.search-bar {
+    display: block;        /* like the WATCH button */
+    width: 90%;            /* almost full width */
+    max-width: none;       /* remove previous cap */
+    margin: 20px auto;     /* center horizontally */
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border-radius: 25px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.search-bar input::placeholder {
+    color: #ddd;
+}
+
+.search-bar .search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #fff;
+}

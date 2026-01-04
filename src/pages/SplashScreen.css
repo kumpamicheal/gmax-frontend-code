@@ -1,0 +1,42 @@
+.splash-container {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.splash-logo {
+    width: 160px;
+    animation: splashAnim 2.5s ease-in-out forwards;
+}
+
+@keyframes splashAnim {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+}
+.splash-tagline {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+
+
