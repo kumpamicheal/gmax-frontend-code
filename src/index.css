@@ -229,8 +229,8 @@ body {
 .latest-movies .movie-list-item-img,
 .popular-trailers .movie-list-item-img,
 .new-releases .movie-list-item-img {
-  width: 220px;   /* reduced width */
-  height: 160px;  /* reduced height */
+  width: 220px;
+  height: 160px;
   object-fit: cover;
   border-radius: 15px;
   transition: all 0.3s ease-in-out;
@@ -452,6 +452,36 @@ body {
 }
 
 /* =============================
+   NAVBAR BUTTON (NEW) - SAFE ADD
+============================= */
+.navbar-button {
+  background-color: #4dbf00;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.navbar-button:hover {
+  background-color: #3ea600;
+  transform: scale(1.05);
+}
+
+/* ICON INSIDE BUTTON (IF ANY) */
+.navbar-button .button-icon {
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+}
+
+.navbar-button:hover .button-icon {
+  transform: translateX(2px);
+}
+
+/* =============================
    MENU BUTTON / MOBILE MENU
 ============================= */
 .menu-button {
@@ -526,42 +556,13 @@ body {
 }
 
 /* =============================
-   NAVBAR BUTTON (NEW) - SAFE ADD
-============================= */
-.navbar-button {
-  background-color: #4dbf00;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 6px 14px;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.navbar-button:hover {
-  background-color: #3ea600;
-  transform: scale(1.05);
-}
-
-/* ICON INSIDE BUTTON (IF ANY) */
-.navbar-button .button-icon {
-  margin-left: 6px;
-  transition: transform 0.3s ease;
-}
-
-.navbar-button:hover .button-icon {
-  transform: translateX(2px);
-}
-
-
-/* =============================
    NAVBAR MOBILE FIX
 ============================= */
 @media (max-width: 768px) {
   .navbar-container {
     padding: 0 15px;
+    flex-wrap: wrap; /* allow items to wrap */
+    justify-content: space-between;
   }
 
   .logo {
@@ -569,7 +570,17 @@ body {
     white-space: nowrap;
   }
 
+  .menu-list {
+    display: none;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
   .profile-container {
+    display: flex;
+    align-items: center;
     gap: 8px;
   }
 
@@ -586,5 +597,28 @@ body {
   .toggle-ball {
     width: 16px;
     height: 16px;
+  }
+
+  /* Mobile menu full-width fix */
+  .mobile-menu {
+    width: 100%;
+    top: 50px;
+    flex-direction: column;
+    background-color: #111;
+    display: none;
+  }
+
+  .mobile-menu.active {
+    display: flex;
+  }
+
+  .mobile-menu li {
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .mobile-menu li:hover {
+    background-color: #222;
   }
 }
