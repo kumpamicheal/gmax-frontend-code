@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import "./index.css";
+import { faBars, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faSearch,
@@ -402,11 +403,13 @@ function App() {
                 </div>
                 {/* MOBILE MENU */}
                 <div className={`mobile-menu ${showMobileMenu ? "active" : ""}`}>
-                    <li onClick={() => { setActivePage("home"); setShowMobileMenu(false); }}>Home</li>
-                    <li onClick={() => { setActivePage("movies"); setShowMobileMenu(false); }}>Movies</li>
-                    <li onClick={() => { setActivePage("series"); setShowMobileMenu(false); }}>Series</li>
-                    <li onClick={() => { setActivePage("popular"); setShowMobileMenu(false); }}>Popular</li>
-                    <li onClick={() => { setActivePage("trends"); setShowMobileMenu(false); }}>Trends</li>
+                    <ul>
+                        <li onClick={() => { setActivePage("home"); setShowMobileMenu(false); }}>Home</li>
+                        <li onClick={() => { setActivePage("movies"); setShowMobileMenu(false); }}>Movies</li>
+                        <li onClick={() => { setActivePage("series"); setShowMobileMenu(false); }}>Series</li>
+                        <li onClick={() => { setActivePage("popular"); setShowMobileMenu(false); }}>Popular</li>
+                        <li onClick={() => { setActivePage("trends"); setShowMobileMenu(false); }}>Trends</li>
+                    </ul>
                 </div>
                 <button className="menu-button" onClick={() => setShowMobileMenu(!showMobileMenu)}>
                     <FontAwesomeIcon icon={faBars} />
