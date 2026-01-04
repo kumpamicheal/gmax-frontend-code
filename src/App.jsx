@@ -72,6 +72,7 @@ function App() {
     const [showSearch, setShowSearch] = useState(false); // new state
     const [searchQuery, setSearchQuery] = useState("");  // store search input
     const searchRef = useRef(null);
+    const [showMobileMenu, setShowMobileMenu] = useState(false);
 
     const [showProfileMenu, setShowProfileMenu] = useState(false);
 
@@ -399,6 +400,18 @@ function App() {
                     </div>
 
                 </div>
+                {/* MOBILE MENU */}
+                <div className={`mobile-menu ${showMobileMenu ? "active" : ""}`}>
+                    <li onClick={() => { setActivePage("home"); setShowMobileMenu(false); }}>Home</li>
+                    <li onClick={() => { setActivePage("movies"); setShowMobileMenu(false); }}>Movies</li>
+                    <li onClick={() => { setActivePage("series"); setShowMobileMenu(false); }}>Series</li>
+                    <li onClick={() => { setActivePage("popular"); setShowMobileMenu(false); }}>Popular</li>
+                    <li onClick={() => { setActivePage("trends"); setShowMobileMenu(false); }}>Trends</li>
+                </div>
+                <button className="menu-button" onClick={() => setShowMobileMenu(!showMobileMenu)}>
+                    <FontAwesomeIcon icon={faBars} />
+                </button>
+
             </div>
 
 
