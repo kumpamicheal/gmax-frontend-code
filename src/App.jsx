@@ -400,18 +400,14 @@ function App() {
                     </div>
 
                 </div>
-
                 {/* MOBILE MENU */}
                 <div className={`mobile-menu ${showMobileMenu ? "active" : ""}`}>
-                    <ul>
-                        <li onClick={() => { setActivePage("home"); setShowMobileMenu(false); }}>Home</li>
-                        <li onClick={() => { setActivePage("movies"); setShowMobileMenu(false); }}>Movies</li>
-                        <li onClick={() => { setActivePage("series"); setShowMobileMenu(false); }}>Series</li>
-                        <li onClick={() => { setActivePage("popular"); setShowMobileMenu(false); }}>Popular</li>
-                        <li onClick={() => { setActivePage("trends"); setShowMobileMenu(false); }}>Trends</li>
-                    </ul>
+                    <li onClick={() => { setActivePage("home"); setShowMobileMenu(false); }}>Home</li>
+                    <li onClick={() => { setActivePage("movies"); setShowMobileMenu(false); }}>Movies</li>
+                    <li onClick={() => { setActivePage("series"); setShowMobileMenu(false); }}>Series</li>
+                    <li onClick={() => { setActivePage("popular"); setShowMobileMenu(false); }}>Popular</li>
+                    <li onClick={() => { setActivePage("trends"); setShowMobileMenu(false); }}>Trends</li>
                 </div>
-
                 <button className="menu-button" onClick={() => setShowMobileMenu(!showMobileMenu)}>
                     <FontAwesomeIcon icon={faBars} />
                 </button>
