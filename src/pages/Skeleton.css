@@ -68,38 +68,52 @@
 
 /* ==============================
    MOBILE RESPONSIVE SKELETONS FIXED
-   ============================== */
+============================== */
 @media (max-width: 940px) {
 
-    /* App.jsx skeletons */
+    /* -----------------------------
+       App.jsx skeletons (mobile)
+    ----------------------------- */
     .movie-list-container .movie-list .skeleton-card {
-        width: 160px;          /* fixed width like the poster */
+        width: 160px;          /* fixed width like poster */
         height: 120px;         /* matches poster height */
-        aspect-ratio: auto;    /* height already set */
         flex: 0 0 auto;
         display: flex;         /* ensure visible */
     }
 
-    /* Series.jsx skeletons */
+    /* Limit App.jsx skeletons to 3 only */
+    .movie-list-container .movie-list .skeleton-card:nth-child(n+4) {
+        display: none;
+    }
+
+    /* -----------------------------
+       Series.jsx skeletons (mobile)
+    ----------------------------- */
     .series-page .series-list .skeleton-card {
-        width: 140px;          /* fixed width like the poster */
-        height: 100px;         /* matches poster height */
-        aspect-ratio: auto;
+        width: 140px;                  /* match mobile grid min column */
+        height: 93px;                  /* 2/3 ratio height: 140 * 2/3 ≈ 93px */
         flex: 0 0 auto;
-        display: flex;         /* ensure visible */
+        display: flex !important;      /* ensure visible, override nth-child hiding */
     }
 
-    /* Limit skeleton boxes to 3 only */
-    .movie-list-container .movie-list .skeleton-card:nth-child(n+4),
-    .series-page .series-list .skeleton-card:nth-child(n+4) {
-        display: none;  /* hides only extra skeletons beyond 3 */
-    }
-
-    /* Ensure posters inside skeletons stretch fully */
-    .skeleton-card .skeleton-poster {
+    /* Skeleton poster inside series card */
+    .series-page .series-list .skeleton-card .skeleton-poster {
         width: 100%;
         height: 100%;
-        border-radius: 12px;
+        border-radius: 10px;          /* match series poster radius */
+    }
+
+    /* -----------------------------
+       Shimmer & common adjustments
+    ----------------------------- */
+    .skeleton-card .skeleton-title {
+        height: 10px;
+        font-size: 0.7rem;
+    }
+
+    .skeleton-card .skeleton-desc {
+        height: 8px;
+        font-size: 0.65rem;
     }
 }
 
