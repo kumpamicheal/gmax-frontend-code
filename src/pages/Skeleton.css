@@ -1,11 +1,13 @@
 /* ==============================
-   COMMON SKELETON STYLING (ALL SCREENS)
+   COMMON SKELETON STYLING (all screens)
    ============================== */
 .skeleton-card {
     display: flex;
     flex-direction: column;
     gap: 5px;
     margin-right: 10px;
+    flex: 0 0 auto;       /* prevent shrinking */
+    aspect-ratio: 220 / 160; /* default ratio for App.jsx poster (desktop) */
 }
 
 .skeleton-poster,
@@ -47,47 +49,43 @@
 }
 
 /* ==============================
-   MOBILE ONLY SKELETON SIZES
+   SKELETONS FOLLOW POSTER SIZE
+   ============================== */
+
+/* App.jsx posters */
+.movie-list-container .movie-list .skeleton-card {
+    inline-size: 100%;              /* will fill container width */
+    max-inline-size: 220px;         /* desktop max width */
+    aspect-ratio: 220 / 160;        /* match poster ratio */
+}
+
+/* Series.jsx posters */
+.series-page .series-list .skeleton-card {
+    inline-size: 100%;
+    max-inline-size: 180px;         /* desktop max width for series posters */
+    aspect-ratio: 2 / 3;            /* match series poster ratio */
+}
+
+/* ==============================
+   MOBILE RESPONSIVE SKELETONS
    ============================== */
 @media (max-width: 940px) {
 
-    /* App.jsx skeletons mobile size */
+    /* App.jsx skeletons auto match mobile poster width/height */
     .movie-list-container .movie-list .skeleton-card {
-        width: 160px;   /* match App.jsx mobile poster width */
+        max-inline-size: 160px;      /* matches responsive App.jsx poster */
+        aspect-ratio: 4 / 3;         /* matches mobile poster ratio */
     }
 
-    .movie-list-container .movie-list .skeleton-poster {
-        height: 120px;  /* match App.jsx mobile poster height */
-        border-radius: 12px;
-    }
-
-    .movie-list-container .movie-list .skeleton-title {
-        height: 12px;
-        font-size: 0.75rem;
-    }
-
-    .movie-list-container .movie-list .skeleton-desc {
-        height: 10px;
-        font-size: 0.7rem;
-    }
-
-    /* Series.jsx skeletons mobile size */
+    /* Series.jsx skeletons auto match mobile poster width/height */
     .series-page .series-list .skeleton-card {
-        width: 140px;   /* match Series.jsx mobile poster width */
+        max-inline-size: 140px;      /* matches responsive Series.jsx poster */
+        aspect-ratio: 7 / 5;         /* matches mobile series poster ratio */
     }
 
-    .series-page .series-list .skeleton-poster {
-        height: 100px;  /* match Series.jsx mobile poster height */
-        border-radius: 10px;
-    }
-
-    .series-page .series-list .skeleton-title {
-        height: 10px;
-        font-size: 0.7rem;
-    }
-
-    .series-page .series-list .skeleton-desc {
-        height: 8px;
-        font-size: 0.65rem;
+    /* Limit skeleton boxes to 3 only */
+    .movie-list-container .movie-list .skeleton-card:nth-child(n+4),
+    .series-page .series-list .skeleton-card:nth-child(n+4) {
+        display: none;
     }
 }
