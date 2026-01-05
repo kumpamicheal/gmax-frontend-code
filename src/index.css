@@ -573,60 +573,59 @@ body {
   .content-container { margin-left: 20px; }
 }
 
-/* =============================
-   NAVBAR MOBILE FIX
-============================= */
+
+/* ==============================
+   MOBILE NAVBAR STYLING
+============================== */
 @media (max-width: 768px) {
-  .navbar-container {
-    padding: 0 15px;
-    flex-wrap: wrap; /* allow items to wrap */
-    justify-content: space-between;
-    align-items: center;
+
+  /* Hide desktop right (profile + toggle) on mobile */
+  .navbar-right {
+    display: none;
   }
 
-  .logo {
-    font-size: 18px; /* SHRUNK LOGO FOR MOBILE */
-    white-space: nowrap;
-    flex-shrink: 1;  /* allow logo to shrink if needed */
-  }
-
+  /* Hide desktop menu on mobile */
   .menu-list {
     display: none;
   }
 
+  /* Show mobile navbar container */
+  .mobile-navbar {
+    display: flex;
+    justify-content: space-between; /* hamburger left, logo right */
+    align-items: center;
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  /* Hamburger button */
   .menu-button {
     display: block;
-    flex-shrink: 0; /* prevent shrinking */
+    font-size: 24px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
-  .profile-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0; /* prevent shrinking */
+  /* Mobile logo on right */
+  .mobile-logo .logo {
+    font-size: 18px;
+    color: white;
+    white-space: nowrap;
   }
 
-  .profile-picture {
-    width: 28px;
-    height: 28px;
-  }
-
-  .toggle {
-    width: 34px;
-    height: 18px;
-  }
-
-  .toggle-ball {
-    width: 16px;
-    height: 16px;
-  }
-
+  /* Mobile menu */
   .mobile-menu {
-    width: 100%;
-    top: 50px;
+    display: none;
     flex-direction: column;
     background-color: #111;
-    display: none;
+    width: 100%;
+    position: absolute;
+    top: 50px; /* just below navbar */
+    left: 0;
+    z-index: 1000;
   }
 
   .mobile-menu.active {
@@ -637,6 +636,7 @@ body {
     padding: 12px 20px;
     color: white;
     cursor: pointer;
+    transition: background 0.2s ease;
   }
 
   .mobile-menu li:hover {

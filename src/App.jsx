@@ -311,16 +311,18 @@ function App() {
     return (
         <div className={dark ? "app active" : "app"}>
 
+         {/* NAVBAR */}
+
             {/* NAVBAR */}
             <div className="navbar">
                 <div className="navbar-container">
 
-                    {/* LEFT */}
+                    {/* LEFT (Desktop: Logo) */}
                     <div className="navbar-left">
                         <h1 className="logo">G-MAX</h1>
                     </div>
 
-                    {/* CENTER (DESKTOP MENU) */}
+                    {/* CENTER (Desktop Menu) */}
                     <ul className="menu-list">
                         <li
                             className={activePage === "home" ? "menu-list-item active" : "menu-list-item"}
@@ -344,17 +346,8 @@ function App() {
                         <li className="menu-list-item">Trends</li>
                     </ul>
 
-                    {/* RIGHT */}
+                    {/* RIGHT (Desktop: Profile + Toggle) */}
                     <div className="navbar-right">
-
-                        {/* MOBILE HAMBURGER */}
-                        <button
-                            className="menu-button"
-                            onClick={() => setShowMobileMenu(!showMobileMenu)}
-                        >
-                            <FontAwesomeIcon icon={faBars} />
-                        </button>
-
                         <div className="profile-wrapper">
                             <div
                                 className="profile-container"
@@ -379,8 +372,21 @@ function App() {
                                 </div>
                             </div>
                         </div>
-
                     </div>
+
+                    {/* MOBILE HAMBURGER + LOGO */}
+                    <div className="mobile-navbar">
+                        <button
+                            className="menu-button"
+                            onClick={() => setShowMobileMenu(!showMobileMenu)}
+                        >
+                            <FontAwesomeIcon icon={faBars} />
+                        </button>
+                        <div className="mobile-logo">
+                            <h1 className="logo">G-MAX</h1>
+                        </div>
+                    </div>
+
                 </div>
 
                 {/* MOBILE MENU */}
