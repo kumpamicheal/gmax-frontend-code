@@ -593,7 +593,17 @@ body {
     flex: 1;
     display: flex;
     justify-content: flex-end; /* logo on right */
-    align-items: center; /* vertically center */
+    align-items: center;       /* vertical center */
+  }
+
+  /* Adjust logo vertical alignment */
+  .navbar-left .logo {
+    line-height: 1;          /* remove extra line spacing */
+    font-size: 20px;         /* optional, adjust as needed */
+    margin: 0;               /* remove default margin */
+    padding: 0;              /* remove default padding */
+    display: flex;           /* ensures vertical alignment */
+    align-items: center;     /* perfectly align with hamburger */
   }
 
   /* Hamburger on extreme left, vertically centered */
