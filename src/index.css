@@ -690,3 +690,24 @@ body {
     line-height: 1;
   }
 }
+/* Make trailer heading + button aligned like other sections */
+.popular-trailers .movie-list-header {
+  display: flex;
+  justify-content: space-between; /* heading left, button right */
+  align-items: center;            /* vertical center */
+  margin-bottom: 10px;            /* small spacing below */
+}
+
+.popular-trailers .movie-list-title {
+  font-size: 1.1rem;       /* mobile scale */
+  font-weight: 600;
+  line-height: 1;
+  margin: 0;               /* remove default spacing */
+}
+
+.popular-trailers .see-all-button {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  line-height: 1;
+}
+}
