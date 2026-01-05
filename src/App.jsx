@@ -317,71 +317,31 @@ function App() {
             <div className="navbar">
                 <div className="navbar-container">
 
-                    {/* LEFT (Desktop: Logo) */}
+                    {/* DESKTOP LEFT (logo) */}
                     <div className="navbar-left">
                         <h1 className="logo">G-MAX</h1>
                     </div>
 
-                    {/* CENTER (Desktop Menu) */}
+                    {/* DESKTOP CENTER MENU */}
                     <ul className="menu-list">
-                        <li
-                            className={activePage === "home" ? "menu-list-item active" : "menu-list-item"}
-                            onClick={() => setActivePage("home")}
-                        >
-                            Home
-                        </li>
-                        <li
-                            className={activePage === "movies" ? "menu-list-item active" : "menu-list-item"}
-                            onClick={() => setActivePage("movies")}
-                        >
-                            Movies
-                        </li>
-                        <li
-                            className={activePage === "series" ? "menu-list-item active" : "menu-list-item"}
-                            onClick={() => setActivePage("series")}
-                        >
-                            Series
-                        </li>
+                        <li className={activePage === "home" ? "menu-list-item active" : "menu-list-item"} onClick={() => setActivePage("home")}>Home</li>
+                        <li className={activePage === "movies" ? "menu-list-item active" : "menu-list-item"} onClick={() => setActivePage("movies")}>Movies</li>
+                        <li className={activePage === "series" ? "menu-list-item active" : "menu-list-item"} onClick={() => setActivePage("series")}>Series</li>
                         <li className="menu-list-item">Popular</li>
                         <li className="menu-list-item">Trends</li>
                     </ul>
 
-                    {/* RIGHT (Desktop: Profile + Toggle) */}
+                    {/* DESKTOP RIGHT */}
                     <div className="navbar-right">
-                        <div className="profile-wrapper">
-                            <div
-                                className="profile-container"
-                                onClick={() => setShowProfileMenu(!showProfileMenu)}
-                            >
-                                <img src={profile} className="profile-picture" alt="profile" />
-                                <span className="profile-text">Profile</span>
-
-                                <FontAwesomeIcon
-                                    icon={faChevronRight}
-                                    className={`profile-arrow ${showProfileMenu ? "open" : ""}`}
-                                />
-
-                                <div
-                                    className="toggle"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setDark(!dark);
-                                    }}
-                                >
-                                    <div className={dark ? "toggle-ball active" : "toggle-ball"} />
-                                </div>
-                            </div>
-                        </div>
+                        {/* profile removed for mobile */}
                     </div>
 
-                    {/* MOBILE HAMBURGER + LOGO */}
+                    {/* MOBILE WRAPPER (only visible ≤768px via CSS) */}
                     <div className="mobile-navbar">
-                        <button
-                            className="menu-button"
-                            onClick={() => setShowMobileMenu(!showMobileMenu)}
-                        >
+                        <button className="menu-button" onClick={() => setShowMobileMenu(!showMobileMenu)}>
                             <FontAwesomeIcon icon={faBars} />
                         </button>
+
                         <div className="mobile-logo">
                             <h1 className="logo">G-MAX</h1>
                         </div>
@@ -400,7 +360,6 @@ function App() {
                     </ul>
                 </div>
             </div>
-
 
             {/* CONTENT */}
             <div className="container">
