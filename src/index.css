@@ -228,3 +228,37 @@ body {
         background-color: #222;
     }
 }
+/* =============================
+   MOBILE HOME PAGE IMAGE FIX
+============================= */
+@media (max-width: 768px) {
+
+    .movie-list-wrapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .movie-list {
+        display: flex;
+        gap: 14px;
+        padding-bottom: 10px;
+    }
+
+    .movie-list-item {
+        flex: 0 0 auto;
+        margin-right: 0;
+    }
+
+    .movie-list-item-img {
+        width: 140px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .movie-list-item-title,
+    .movie-list-item-desc,
+    .movie-list-item-button {
+        display: none;
+    }
+}
