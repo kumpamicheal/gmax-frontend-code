@@ -669,12 +669,13 @@ body {
    MOBILE TEXT + SEE ALL BUTTON ADJUSTMENTS
 ================================== */
 .movie-list-header {
-  flex-direction: column;        /* stack heading + button vertically */
-  align-items: flex-start;       /* align left */
-  gap: 8px;                      /* space between title and button */
+  flex-direction: row;           /* keep heading + button in a row */
+  justify-content: space-between; /* heading left, button right */
+  align-items: center;           /* vertical center alignment */
+  gap: 8px;                      /* small spacing if needed */
 }
 
 .see-all-button {
-  padding: 4px 12px;             /* smaller button */
+  padding: 4px 12px;             /* smaller button for mobile */
   font-size: 0.8rem;
 }
