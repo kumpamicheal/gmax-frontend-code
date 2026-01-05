@@ -311,6 +311,7 @@ function App() {
     return (
         <div className={dark ? "app active" : "app"}>
 
+            {/* NAVBAR */}
             <div className="navbar">
                 <div className="navbar-container">
 
@@ -393,7 +394,6 @@ function App() {
                     </ul>
                 </div>
             </div>
-
 
 
             {/* CONTENT */}
