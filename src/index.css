@@ -34,10 +34,7 @@ body {
   font-family: "Sen", sans-serif;
 }
 
-.logo {
-  font-size: 30px;
-  color: #4dbf00;
-}
+
 
 .menu-list {
   display: flex;

@@ -311,7 +311,6 @@ function App() {
     return (
         <div className={dark ? "app active" : "app"}>
 
-            {/* NAVBAR */}
             <div className="navbar">
                 <div className="navbar-container">
 
@@ -328,32 +327,37 @@ function App() {
                         >
                             Home
                         </li>
-
                         <li
                             className={activePage === "movies" ? "menu-list-item active" : "menu-list-item"}
                             onClick={() => setActivePage("movies")}
                         >
                             Movies
                         </li>
-
                         <li
                             className={activePage === "series" ? "menu-list-item active" : "menu-list-item"}
                             onClick={() => setActivePage("series")}
                         >
                             Series
                         </li>
-
                         <li className="menu-list-item">Popular</li>
                         <li className="menu-list-item">Trends</li>
                     </ul>
 
                     {/* RIGHT */}
                     <div className="navbar-right">
+
+                        {/* MOBILE HAMBURGER */}
+                        <button
+                            className="menu-button"
+                            onClick={() => setShowMobileMenu(!showMobileMenu)}
+                        >
+                            <FontAwesomeIcon icon={faBars} />
+                        </button>
+
                         <div className="profile-wrapper">
                             <div
                                 className="profile-container"
                                 onClick={() => setShowProfileMenu(!showProfileMenu)}
-                                style={{ cursor: "pointer" }}
                             >
                                 <img src={profile} className="profile-picture" alt="profile" />
                                 <span className="profile-text">Profile</span>
@@ -370,37 +374,14 @@ function App() {
                                         setDark(!dark);
                                     }}
                                 >
-                                    <div className={dark ? "toggle-ball active" : "toggle-ball"}></div>
+                                    <div className={dark ? "toggle-ball active" : "toggle-ball"} />
                                 </div>
                             </div>
-
-                            {showProfileMenu && (
-                                <div className="profile-dropdown">
-                                    <div
-                                        className="profile-dropdown-item"
-                                        onClick={() => {
-                                            setActivePage("upload-series");
-                                            setShowProfileMenu(false);
-                                        }}
-                                    >
-                                        Upload Series
-                                    </div>
-
-                                    <div
-                                        className="profile-dropdown-item"
-                                        onClick={() => {
-                                            setActivePage("upload-movie");
-                                            setShowProfileMenu(false);
-                                        }}
-                                    >
-                                        Upload Movie
-                                    </div>
-                                </div>
-                            )}
                         </div>
-                    </div>
 
+                    </div>
                 </div>
+
                 {/* MOBILE MENU */}
                 <div className={`mobile-menu ${showMobileMenu ? "active" : ""}`}>
                     <ul>
@@ -411,11 +392,8 @@ function App() {
                         <li onClick={() => { setActivePage("trends"); setShowMobileMenu(false); }}>Trends</li>
                     </ul>
                 </div>
-                <button className="menu-button" onClick={() => setShowMobileMenu(!showMobileMenu)}>
-                    <FontAwesomeIcon icon={faBars} />
-                </button>
-
             </div>
+
 
 
             {/* CONTENT */}
