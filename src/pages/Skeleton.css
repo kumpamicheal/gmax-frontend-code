@@ -67,25 +67,39 @@
 }
 
 /* ==============================
-   MOBILE RESPONSIVE SKELETONS
+   MOBILE RESPONSIVE SKELETONS FIXED
    ============================== */
 @media (max-width: 940px) {
 
-    /* App.jsx skeletons auto match mobile poster width/height */
+    /* App.jsx skeletons */
     .movie-list-container .movie-list .skeleton-card {
-        max-inline-size: 160px;      /* matches responsive App.jsx poster */
-        aspect-ratio: 4 / 3;         /* matches mobile poster ratio */
+        width: 160px;          /* fixed width like the poster */
+        height: 120px;         /* matches poster height */
+        aspect-ratio: auto;    /* height already set */
+        flex: 0 0 auto;
+        display: flex;         /* ensure visible */
     }
 
-    /* Series.jsx skeletons auto match mobile poster width/height */
+    /* Series.jsx skeletons */
     .series-page .series-list .skeleton-card {
-        max-inline-size: 140px;      /* matches responsive Series.jsx poster */
-        aspect-ratio: 7 / 5;         /* matches mobile series poster ratio */
+        width: 140px;          /* fixed width like the poster */
+        height: 100px;         /* matches poster height */
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        display: flex;         /* ensure visible */
     }
 
     /* Limit skeleton boxes to 3 only */
     .movie-list-container .movie-list .skeleton-card:nth-child(n+4),
     .series-page .series-list .skeleton-card:nth-child(n+4) {
-        display: none;
+        display: none;  /* hides only extra skeletons beyond 3 */
+    }
+
+    /* Ensure posters inside skeletons stretch fully */
+    .skeleton-card .skeleton-poster {
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
     }
 }
+
