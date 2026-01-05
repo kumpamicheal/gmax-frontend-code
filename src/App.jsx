@@ -311,41 +311,51 @@ function App() {
     return (
         <div className={dark ? "app active" : "app"}>
 
-         {/* NAVBAR */}
-
             {/* NAVBAR */}
             <div className="navbar">
                 <div className="navbar-container">
 
-                    {/* DESKTOP LEFT (logo) */}
+                    {/* LOGO (desktop & mobile, same element) */}
                     <div className="navbar-left">
                         <h1 className="logo">G-MAX</h1>
                     </div>
 
                     {/* DESKTOP CENTER MENU */}
                     <ul className="menu-list">
-                        <li className={activePage === "home" ? "menu-list-item active" : "menu-list-item"} onClick={() => setActivePage("home")}>Home</li>
-                        <li className={activePage === "movies" ? "menu-list-item active" : "menu-list-item"} onClick={() => setActivePage("movies")}>Movies</li>
-                        <li className={activePage === "series" ? "menu-list-item active" : "menu-list-item"} onClick={() => setActivePage("series")}>Series</li>
+                        <li
+                            className={activePage === "home" ? "menu-list-item active" : "menu-list-item"}
+                            onClick={() => setActivePage("home")}
+                        >
+                            Home
+                        </li>
+                        <li
+                            className={activePage === "movies" ? "menu-list-item active" : "menu-list-item"}
+                            onClick={() => setActivePage("movies")}
+                        >
+                            Movies
+                        </li>
+                        <li
+                            className={activePage === "series" ? "menu-list-item active" : "menu-list-item"}
+                            onClick={() => setActivePage("series")}
+                        >
+                            Series
+                        </li>
                         <li className="menu-list-item">Popular</li>
                         <li className="menu-list-item">Trends</li>
                     </ul>
 
                     {/* DESKTOP RIGHT */}
                     <div className="navbar-right">
-                        {/* profile removed for mobile */}
+                        {/* profile removed */}
                     </div>
 
-                    {/* MOBILE WRAPPER (only visible ≤768px via CSS) */}
-                    <div className="mobile-navbar">
-                        <button className="menu-button" onClick={() => setShowMobileMenu(!showMobileMenu)}>
-                            <FontAwesomeIcon icon={faBars} />
-                        </button>
-
-                        <div className="mobile-logo">
-                            <h1 className="logo">G-MAX</h1>
-                        </div>
-                    </div>
+                    {/* MOBILE HAMBURGER (only repositioned via CSS) */}
+                    <button
+                        className="menu-button"
+                        onClick={() => setShowMobileMenu(!showMobileMenu)}
+                    >
+                        <FontAwesomeIcon icon={faBars} />
+                    </button>
 
                 </div>
 

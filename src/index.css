@@ -579,44 +579,39 @@ body {
 ============================== */
 @media (max-width: 768px) {
 
-  /* Hide desktop right (profile + toggle) on mobile */
-  .navbar-right {
-    display: none;
-  }
-
-  /* Hide desktop menu on mobile */
+  /* Hide desktop menu and right side on mobile */
   .menu-list {
     display: none;
   }
 
-  /* Show mobile navbar container */
-  .mobile-navbar {
-    display: flex;
-    justify-content: space-between; /* hamburger left, logo right */
-    align-items: center;
-    width: 100%;
-    padding: 0 15px;
+  .navbar-right {
+    display: none;
   }
 
-  /* Hamburger button */
+  /* Reposition logo to the right */
+  .navbar-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* logo on right */
+    align-items: center; /* vertically center */
+  }
+
+  /* Hamburger on extreme left, vertically centered */
   .menu-button {
     display: block;
+    position: absolute;
+    left: 15px;
+    top: 50%; /* center relative to navbar height */
+    transform: translateY(-50%); /* perfect vertical centering */
     font-size: 24px;
     color: white;
     background: none;
     border: none;
     cursor: pointer;
-    flex-shrink: 0;
+    z-index: 100;
   }
 
-  /* Mobile logo on right */
-  .mobile-logo .logo {
-    font-size: 18px;
-    color: white;
-    white-space: nowrap;
-  }
-
-  /* Mobile menu */
+  /* Mobile menu styling */
   .mobile-menu {
     display: none;
     flex-direction: column;
