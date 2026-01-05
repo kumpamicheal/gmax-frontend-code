@@ -492,14 +492,10 @@ body {
 /* =============================
    RESPONSIVE MOBILE UPDATES
 ============================= */
-@media (min-width: 900px) {
-  .menu-button { display: none; }
-}
-
 @media (max-width: 900px) {
   .menu-list { display: none; }
 
-  /* Mobile menu styling */
+  /* Mobile menu */
   .mobile-menu {
     display: none;
     position: absolute;
@@ -530,6 +526,27 @@ body {
     background-color: #222;
   }
 
+  /* ===== SCROLLABLE MOVIE LIST ===== */
+  .movie-list-wrapper {
+    overflow-x: auto;                 /* allow horizontal scroll */
+    -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  }
+
+  /* Hide scrollbar */
+  .movie-list-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .movie-list {
+    flex-wrap: nowrap; /* keep items in a row */
+  }
+
+  .movie-list-item {
+    flex: 0 0 auto;   /* prevent shrinking, maintain size */
+    margin-right: 15px; /* spacing between items */
+  }
+}
+
   @keyframes slideDownMobile {
     from {
       opacity: 0;
@@ -540,7 +557,7 @@ body {
       transform: translateY(0);
     }
   }
-}
+
 
 /* =============================
    RESPONSIVE ADJUSTMENTS
