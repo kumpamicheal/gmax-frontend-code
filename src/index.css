@@ -668,14 +668,25 @@ body {
 /* ================================
    MOBILE TEXT + SEE ALL BUTTON ADJUSTMENTS
 ================================== */
-.movie-list-header {
-  flex-direction: row;           /* keep heading + button in a row */
-  justify-content: space-between; /* heading left, button right */
-  align-items: center;           /* vertical center alignment */
-  gap: 8px;                      /* small spacing if needed */
-}
+@media (max-width: 768px) {
+  .movie-list-title {
+    margin: 0;               /* remove mobile-only default h2 spacing */
+    line-height: 1;          /* align with button */
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;       /* mobile scale */
+    font-weight: 600;
+  }
 
-.see-all-button {
-  padding: 4px 12px;             /* smaller button for mobile */
-  font-size: 0.8rem;
+  .movie-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .see-all-button {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    line-height: 1;
+  }
 }
