@@ -370,6 +370,18 @@ function App() {
                     </ul>
                 </div>
             </div>
+            {/* UNIVERSAL SEARCH BAR */}
+            {showSearch && (
+                <div ref={searchRef} className="search-container-universal">
+                    <SearchBar
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search movies or series..."
+                    />
+                </div>
+            )}
+
+
 
             {/* CONTENT */}
             <div className="container">
@@ -378,20 +390,20 @@ function App() {
                     {activePage === "home" && (
                         <>
 
+
+
                             {/* FEATURED: dynamic featured trailer */}
                             {featuredTrailers.length > 0 && (
                                 <Featured
                                     series={featuredTrailers[currentFeaturedIndex]}
                                     onWatch={(item) => {
-                                        setSelectedSeries({
-                                            poster: item.poster,
-                                            episodes: item.episodes,
-                                            title: item.title,
-                                            description: item.description,
-                                        });
-                                        setCurrentEpisode(item.episodes[0]);
+                                        if (item.episodes && item.episodes.length > 0) {
+                                            // Featured trailers have embed URL already
+                                            setPlayingTrailer(item.episodes[0]); // just like Trailer section
+                                        }
                                     }}
                                 />
+
                             )}
 
                             {/* NEW RELEASES */}
@@ -572,7 +584,6 @@ function App() {
                                                         <img src={movie.poster} className="movie-list-item-img" alt={movie.title} />
                                                         <span className="movie-list-item-title">{movie.title}</span>
                                                         <p className="movie-list-item-desc">{movie.description}</p>
-
                                                         {embedUrl && (
                                                             <>
                                                                 <button
@@ -583,12 +594,16 @@ function App() {
                                                                 </button>
 
                                                                 {playingTrailer === embedUrl && (
-                                                                    <div className="trailer-iframe-container">
+                                                                    <div className="fullscreen-trailer-overlay">
+                                                                        <button
+                                                                            className="close-button"
+                                                                            onClick={() => setPlayingTrailer(null)}
+                                                                        >
+                                                                            ✕
+                                                                        </button>
                                                                         <iframe
-                                                                            width="100%"
-                                                                            height="200px"
-                                                                            src={embedUrl}
-                                                                            title={movie.title}
+                                                                            src={playingTrailer}
+                                                                            title="Trailer"
                                                                             frameBorder="0"
                                                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                                                             allowFullScreen
@@ -603,6 +618,8 @@ function App() {
                                                                 Trailer Not Available
                                                             </button>
                                                         )}
+
+
                                                     </div>
                                                 );
                                             })}
@@ -662,9 +679,25 @@ function App() {
                     }}
                 />
             )}
+
+            {/* UNIVERSAL FULLSCREEN TRAILER OVERLAY */}
+            {playingTrailer && (
+                <div className="fullscreen-trailer-overlay">
+                    <button className="close-button" onClick={() => setPlayingTrailer(null)}>✕</button>
+                    <iframe
+                        src={playingTrailer}
+                        title="Trailer"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    ></iframe>
+                </div>
+            )}
+
         </div>
     );
 }
+
 
 
 

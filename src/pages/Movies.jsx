@@ -1,16 +1,15 @@
 import { useState, useEffect } from "react";
 import "./Movies.css";
-import SearchBar from "./SearchBar.jsx";
+
 import MovieFullScreenPlayer from "./MovieFullScreenPlayer";
 import SkeletonCard from "./SkeletonCard";
 
 const encodeUrl = (url) => (url ? encodeURI(url) : "");
 
-export default function Movies() {
-    const API_BASE = import.meta.env.VITE_API_URL; // deployed backend
+export default function Movies({ searchQuery = "" }) {
+    const API_BASE = import.meta.env.VITE_API_URL;
 
     const [movies, setMovies] = useState([]);
-    const [searchQuery, setSearchQuery] = useState("");
     const [selectedMovie, setSelectedMovie] = useState(null);
 
     const [loading, setLoading] = useState(true);
@@ -75,11 +74,7 @@ export default function Movies() {
     // =======================
     return (
         <div className="movies-list-page">
-            <SearchBar
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search movies..."
-            />
+
 
             {/* 🔹 Show skeletons while loading */}
             {loading && (
