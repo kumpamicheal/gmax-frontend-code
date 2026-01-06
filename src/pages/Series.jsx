@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import FullScreenPlayer from "./FullScreenPlayer";
 import SkeletonCard from "./SkeletonCard";
-import SearchBar from "./SearchBar.jsx";
 
 import "./Series.css";
 
