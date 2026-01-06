@@ -780,3 +780,28 @@ body {
     padding: 0 12px;
   }
 }
+/* MOBILE FOOTER: show only Home, Search, TV */
+@media (max-width: 768px) {
+  /* hide all footer icons first */
+  .footer-bar .footer-icon {
+    display: none;
+  }
+
+  /* show only the ones you want */
+  .footer-bar .footer-icon:nth-child(1), /* faSearch */
+  .footer-bar .footer-icon:nth-child(2), /* faHome */
+  .footer-bar .footer-icon:nth-child(5)  /* faTv */
+  {
+    display: inline-block;
+  }
+
+  /* space them evenly */
+  .footer-bar {
+    justify-content: space-between;
+    padding: 0 40px;
+  }
+
+  .footer-bar .footer-icon {
+    font-size: 1.8rem;
+  }
+}
