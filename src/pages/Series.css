@@ -223,19 +223,21 @@
     padding: 8px 14px;
     font-size: 0.85rem;
 }
+/* CLEAN MOBILE RESPONSIVE STYLES */
 @media (max-width: 600px) {
     .series-page {
         padding: 10px 12px;
     }
 
     .series-list {
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* smaller posters */
         gap: 12px;
         margin-top: 10px;
     }
 
     .poster-container {
-        max-width: 140px;
+        max-width: 120px; /* match min-width of grid */
+        aspect-ratio: 2 / 3;
     }
 
     .genre-filter-container {
@@ -247,31 +249,31 @@
     }
 
     .genre-box {
-        min-width: 100px;
-        padding: 6px 10px;
-        font-size: 0.75rem;
+        min-width: 90px; /* smaller for mobile */
+        padding: 5px 8px;
+        font-size: 0.7rem;
     }
 
     .featured-button {
-        padding: 8px 14px;
-        font-size: 0.75rem;
+        padding: 6px 10px;
+        font-size: 0.7rem;
     }
 
     .meta-overlay {
-        padding: 6px 8px;
+        padding: 4px 6px;
     }
 
     .series-title {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
     }
 
     .series-description {
-        font-size: 0.65rem;
-        max-height: 30px;
+        font-size: 0.6rem;
+        max-height: 28px;
     }
 
     .page-btn {
-        padding: 6px 10px;
-        font-size: 0.75rem;
+        padding: 4px 8px;
+        font-size: 0.65rem;
     }
 }
