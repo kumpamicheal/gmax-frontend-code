@@ -79,12 +79,20 @@
         flex: 0 0 auto;
         display: flex;         /* ensure visible */
     }
-
+   /* MOVIES PAGE
+    ===================== */
+    .movies-list-page .skeleton-card {
+    width: 180px;          /* 👈 match Movies poster width */
+    height: 260px;         /* 👈 match Movies poster height */
+    flex: 0 0 auto;
+    display: flex;
+}
 
 
     /* Limit skeleton boxes to 3 only */
     .movie-list-container .movie-list .skeleton-card:nth-child(n+4),
-    .series-page .series-list .skeleton-card:nth-child(n+21) {
+    .series-page .series-list .skeleton-card:nth-child(n+21),
+    .movies-list-page .skeleton-card:nth-child(n+21){
         display: none;  /* hides only extra skeletons beyond 3 */
     }
 
