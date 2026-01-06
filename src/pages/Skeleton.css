@@ -81,16 +81,23 @@
     }
    /* MOVIES PAGE
     ===================== */
-    .movies-list-page .skeleton-card {
-    width: 180px;          /* 👈 match Movies poster width */
-    height: 260px;         /* 👈 match Movies poster height */
-    flex: 0 0 auto;
-    display: flex;
-}
-    /* MOVIES PAGE – spacing between skeletons */
+
+    /* Movies grid must match skeleton width */
     .movies-list-page .movies-page-list {
-        gap: 16px;               /* 👈 controls spacing cleanly */
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+        justify-items: center; /* prevents edge collision */
     }
+
+    /* Movies skeleton size */
+    .movies-list-page .skeleton-card {
+        width: 180px;
+        height: 260px;
+        flex: 0 0 auto;
+        display: flex;
+    }
+
 
 
     /* Limit skeleton boxes to 3 only */
