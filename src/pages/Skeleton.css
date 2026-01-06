@@ -84,7 +84,7 @@
 
     /* Limit skeleton boxes to 3 only */
     .movie-list-container .movie-list .skeleton-card:nth-child(n+4),
-    .series-page .series-list .skeleton-card:nth-child(n+4) {
+    .series-page .series-list .skeleton-card:nth-child(n+21) {
         display: none;  /* hides only extra skeletons beyond 3 */
     }
 
