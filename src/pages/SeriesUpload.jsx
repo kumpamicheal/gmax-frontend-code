@@ -1,12 +1,17 @@
 import { useState, useRef } from "react";
 import "./SeriesUpload.css";
 
-const UPLOAD_AUTH_API = "http://localhost:5000/api/series/upload-url";
-const SAVE_METADATA_API = "http://localhost:5000/api/series-metadata/save";
+
+const API_BASE = import.meta.env.VITE_API_URL;
+
+const UPLOAD_AUTH_API = `${API_BASE}/api/series/upload-url`;
+const SAVE_METADATA_API = `${API_BASE}/api/series-metadata/save`;
+
 
 export default function SeriesUpload() {
     const [seriesName, setSeriesName] = useState("");
     const [description, setDescription] = useState(""); // ✅ NEW
+    const [genre, setGenre] = useState(""); // ✅ NEW: Genre
     const [poster, setPoster] = useState(null);
     const [episodes, setEpisodes] = useState([]);
     const [alreadyHavePoster, setAlreadyHavePoster] = useState(false);
@@ -110,9 +115,8 @@ export default function SeriesUpload() {
                     seriesName,
                     posterUrl,
                     episodes: episodeUrls,
-
-                    // ✅ description ONLY sent once (poster upload)
                     description: alreadyHavePoster ? undefined : description,
+                    genre: genre, // ✅ NEW: send genre to backend
                 }),
             });
 
@@ -121,6 +125,7 @@ export default function SeriesUpload() {
             setPoster(null);
             setEpisodes([]);
             setDescription("");
+            setGenre(""); // ✅ Reset genre
             setProgress(0);
             setCurrentEpisode(0);
         } catch (err) {
@@ -145,7 +150,7 @@ export default function SeriesUpload() {
                 />
             </div>
 
-            {/* ✅ DESCRIPTION (ONLY FIRST UPLOAD) */}
+            {/* ✅ DESCRIPTION */}
             {!alreadyHavePoster && (
                 <div className="upload-section">
                     <p>Series Description (shown on poster)</p>
@@ -154,6 +159,19 @@ export default function SeriesUpload() {
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         rows={4}
+                    />
+                </div>
+            )}
+
+            {/* ✅ GENRE — only when uploading poster */}
+            {!alreadyHavePoster && (
+                <div className="upload-section">
+                    <p>Genre</p>
+                    <input
+                        type="text"
+                        placeholder="e.g., Drama, Action, Comedy"
+                        value={genre}
+                        onChange={(e) => setGenre(e.target.value)}
                     />
                 </div>
             )}

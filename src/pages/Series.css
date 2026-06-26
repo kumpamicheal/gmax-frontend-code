@@ -5,10 +5,13 @@
 
 .series-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* 🔽 reduced */
-    gap: 20px;
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+    justify-content: center;   /* ✅ centers grid */
+    align-items: start;
 }
+
 
 .series-item {
     background: none;
@@ -17,16 +20,18 @@
 .poster-container {
     position: relative;
     width: 100%;
-    max-width: 220px; /* 🔒 prevents oversized posters */
+    max-width: 160px;   /* ✅ smaller, mobile-friendly */
+    margin: 0 auto;     /* ✅ center each poster */
     aspect-ratio: 2 / 3;
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.3s ease;
+    contain: layout paint;
 }
 
+
 .poster-container:hover {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
 
 /* IMAGE */
@@ -35,6 +40,14 @@
     height: 100%;
     object-fit: cover;
     display: block;
+
+    /* 🔥 PERFORMANCE */
+    background: #111;
+    will-change: transform;
+    transform: translateZ(0);
+
+    /* smoother image rendering */
+    image-rendering: auto;
 }
 
 /* CENTER WATCH BUTTON */
@@ -122,68 +135,71 @@
     color: #fff;
 }
 
-/* ============================= */
-/* GENRE FILTER (FEATURED STYLE) */
-/* ============================= */
+/* =========================
+   SERIES GENRE (VIDEOHUB STYLE)
+========================= */
 
 .genre-filter-container {
     display: flex;
-    justify-content: center;        /* ✅ CENTER, not space-between */
-    align-items: center;
-    gap: 14px;                      /* space between boxes */
-    margin: 14px auto 10px;
-    width: 100%;
-    padding: 0 10px;
-    max-width: 520px;               /* ✅ prevents stretching */
+    gap: 14px;
+
+    padding: 6px 10px;
+    background: #0d0d0d;
+
+    border-bottom: 1px solid #1f1f1f;
+
+    overflow-x: auto;
+    white-space: nowrap;
+
+    position: sticky;
+    top: 0;
+    z-index: 999;
 }
 
-/* GENRE BOXES */
+/* hide scrollbar */
+.genre-filter-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* TAB STYLE (like VideoHub categories) */
 .genre-box {
-    flex: 0 0 auto;                 /* ✅ NO stretching */
-    min-width: 160px;
-    padding: 10px 18px;
-    text-align: center;
+    background: transparent;
+    border: none;
 
-    background: linear-gradient(
-            135deg,
-            #222,
-            #1a1a1a
-    );
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
 
-    color: #fff;
-    border-radius: 22px;
+    padding: 4px 6px;
     cursor: pointer;
-    user-select: none;
 
-    font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 0.3px;
+    position: relative;
+    transition: color 0.2s ease;
 
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    transition: all 0.25s ease;
+    white-space: nowrap;
 }
 
-/* Hover */
+/* hover */
 .genre-box:hover {
-    transform: translateY(-2px) scale(1.03);
-    background: linear-gradient(
-            135deg,
-            #333,
-            #222
-    );
+    color: #fff;
 }
 
-/* Active (Selected) */
+/* ACTIVE TAB */
 .genre-box.active {
-    background: linear-gradient(
-            135deg,
-            #ff3e3e,
-            #ff1f1f
-    );
-    box-shadow: 0 10px 25px rgba(255, 62, 62, 0.45);
-    transform: scale(1.05);
+    color: #3eb0a9;
 }
 
+/* underline active */
+.genre-box.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 100%;
+    height: 2px;
+    background: #3eb0a9;
+}
 
 
 
@@ -196,84 +212,224 @@
     margin-top: 8px;
 }
 
-/* Responsive adjustment */
+/* =========================
+   MOBILE RESPONSIVE (FINAL)
+========================= */
 @media (max-width: 600px) {
-    .genre-box {
-        flex: 1 1 100px;
-        font-size: 0.8rem;
-        padding: 5px 8px;
-    }
 
+
+    /* =====================
+       SERIES GRID
+    ===================== */
     .series-list {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* smaller posters on mobile */
-        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 10px;
+        margin-top: 0;
     }
 
     .poster-container {
-        max-width: 160px; /* optional: limit width more on mobile */
-    }
-}
-.genre-filter-container {
-    gap: 10px;
-    max-width: 100%;
-}
-
-.genre-box {
-    min-width: 140px;
-    padding: 8px 14px;
-    font-size: 0.85rem;
-}
-/* CLEAN MOBILE RESPONSIVE STYLES */
-@media (max-width: 600px) {
-    .series-page {
-        padding: 10px 12px;
+        max-width: 150px;
     }
 
-    .series-list {
-        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* smaller posters */
-        gap: 12px;
-        margin-top: 10px;
-    }
-
-    .poster-container {
-        max-width: 120px; /* match min-width of grid */
-        aspect-ratio: 2 / 3;
-    }
-
-    .genre-filter-container {
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: center;
-        max-width: 100%;
-        padding: 0 5px;
-    }
-
-    .genre-box {
-        min-width: 90px; /* smaller for mobile */
-        padding: 5px 8px;
-        font-size: 0.7rem;
-    }
-
+    /* =====================
+       POSTER META
+    ===================== */
     .featured-button {
-        padding: 6px 10px;
-        font-size: 0.7rem;
+        padding: 5px 8px;
+        font-size: 0.65rem;
+        border-width: 1px;
     }
 
     .meta-overlay {
-        padding: 4px 6px;
+        padding: 3px 5px;
     }
 
     .series-title {
-        font-size: 0.7rem;
+        font-size: 0.65rem;
     }
 
     .series-description {
-        font-size: 0.6rem;
-        max-height: 28px;
+        font-size: 0.55rem;
+        max-height: 24px;
     }
 
+    /* =====================
+       PAGINATION
+    ===================== */
     .page-btn {
-        padding: 4px 8px;
-        font-size: 0.65rem;
+        padding: 4px 6px;
+        font-size: 0.6rem;
     }
+}
+
+@media (max-width: 600px) {
+
+    .genre-filter-container {
+        gap: 10px;
+        padding: 6px 8px;
+    }
+
+    .genre-box {
+        font-size: 12px;   /* slightly smaller text */
+        padding: 4px 6px;
+
+        min-width: auto;   /* IMPORTANT: remove pill forcing */
+    }
+
+    .genre-box.active::after {
+        bottom: -5px;
+        height: 2px;
+    }
+}
+
+/* ==============================
+   HIDE SCROLL ARROWS ON MOBILE
+============================== */
+@media (max-width: 600px) {
+    /* Hide left/right scroll buttons on mobile */
+    .arrow {
+        display: none;
+    }
+
+    /* Keep horizontal scrolling via swipe/touch */
+    .movie-list-wrapper {
+        overflow-x: auto;                 /* horizontal scroll allowed */
+        -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+    }
+
+        .series-page {
+            padding: 6px 6px;   /* tighter side spacing */
+        }
+
+        .series-list {
+            grid-template-columns: repeat(3, 1fr); /* ✅ 3 per row */
+            gap: 6px; /* tighter spacing */
+        }
+
+        .poster-container {
+            max-width: 100%;
+            border-radius: 8px; /* slightly smaller for fit */
+        }
+
+        .series-title {
+            font-size: 0.55rem; /* shrink text */
+        }
+
+        .series-description {
+            font-size: 0.5rem;
+            max-height: 20px;
+        }
+
+        .featured-button {
+            padding: 4px 6px;
+            font-size: 0.55rem;
+        }
+    }
+/* =========================
+   SUB FILTERS (UNDER GENRE)
+========================= */
+
+.sub-filter-box {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 500;
+
+    background: #1e1e1e;
+    color: #ddd;
+
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+
+    transition: all 0.2s ease;
+
+    /* 🔥 IMPORTANT SIZE CONTROL */
+    max-width: 120px;              /* ✅ much smaller than genre box */
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+
+.sub-filter-box:hover {
+    background: #2a2a2a;
+    transform: scale(1.05);
+}
+
+.sub-filter-box.active {
+    background: #ff3e3e;
+    color: #fff;
+}
+
+/* =========================
+   SUB FILTER ALIGNMENT
+========================= */
+
+/* Non-Translated → LEFT side of screen */
+.sub-filter-left {
+    justify-content: flex-start;
+    padding-left: 12px;
+}
+
+/* Translated-Vjs → RIGHT side of screen */
+.sub-filter-right {
+    justify-content: flex-end;
+    padding-right: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .sub-filter-box {
+        padding: 3px 6px;
+        font-size: 0.55rem;
+        border-radius: 10px;
+
+        max-width: 60px;           /* ✅ forces multiple boxes per row */
+    }
+}
+
+.genre-sticker {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: rgba(0, 128, 0, 0.8); /* general green with some transparency */
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 10;
+    user-select: none;
+}
+
+/* Optional: keep different shades if you want subtle difference */
+.genre-sticker.vjs {
+    background-color: #4caf50; /* bright green for Translated-Vjs */
+}
+
+.genre-sticker.non-vjs {
+    background-color: #2e7d32; /* darker green for Non-Translated */
+}
+
+.bottom-loader {
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #ccc;
+    border-top-color: #007bff; /* blue color for spinner */
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

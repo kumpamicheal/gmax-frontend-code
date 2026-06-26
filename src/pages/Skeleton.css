@@ -61,10 +61,82 @@
 
 /* Series.jsx posters */
 .series-page .series-list .skeleton-card {
-    inline-size: 100%;
-    max-inline-size: 180px;         /* desktop max width for series posters */
-    aspect-ratio: 2 / 3;            /* match series poster ratio */
+    width: 100%;          /* ✅ physical property */
+    max-width: 180px;     /* ✅ match poster */
+    aspect-ratio: 2 / 3;
+    margin: 0 auto;       /* ✅ center in grid */
 }
+
+@media (max-width: 600px) {
+    .series-page .series-list .skeleton-card {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 3;
+        margin: 0 auto;
+    }
+}
+
+
+/* ==============================
+   MOVIES PAGE SKELETONS (all screens)
+============================== */
+.movies-list-page .skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 0 0 auto;
+    width: 100%;          /* 🔑 */
+    max-width: 160px;     /* 🔑 */
+    aspect-ratio: 2 / 3;
+    margin: 0 auto;
+}
+
+
+.movies-list-page .skeleton-poster,
+.movies-list-page .skeleton-title,
+.movies-list-page .skeleton-desc {
+    background: #333;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.movies-list-page .skeleton-title {
+    width: 70%;
+    height: 20px;
+}
+
+.movies-list-page .skeleton-desc {
+    width: 90%;
+    height: 15px;
+}
+
+/* shimmer animation */
+.movies-list-page .skeleton-poster::after,
+.movies-list-page .skeleton-title::after,
+.movies-list-page .skeleton-desc::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 1.2s infinite;
+}
+
+/* ==============================
+   MOVIES SKELETONS MOBILE FIX
+============================== */
+@media (max-width: 600px) {
+    .movies-list-page .skeleton-card {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 3;
+        margin: 0 auto;
+    }
+}
+
 
 /* ==============================
    MOBILE RESPONSIVE SKELETONS FIXED
@@ -73,8 +145,8 @@
 
     /* App.jsx skeletons */
     .movie-list-container .movie-list .skeleton-card {
-        width: 160px;          /* fixed width like the poster */
-        height: 120px;         /* matches poster height */
+        width: 140px;          /* fixed width like the poster */
+        height: 200px;         /* matches poster height */
         aspect-ratio: auto;    /* height already set */
         flex: 0 0 auto;
         display: flex;         /* ensure visible */

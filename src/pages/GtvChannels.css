@@ -1,0 +1,247 @@
+/* =========================
+   PAGE
+========================= */
+.gtv-page {
+    min-height: 100vh;
+    background: #0b0b0b;
+    padding: 16px;
+    color: #fff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* TITLE */
+.gtv-title {
+    font-size: 22px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+/* =========================
+   GRID
+========================= */
+.gtv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+}
+
+/* CARD */
+.gtv-card {
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+}
+
+.gtv-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+
+/* IMAGE */
+.gtv-logo {
+    width: 100%;
+    aspect-ratio: 16 / 14; /* TV landscape ratio */
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+
+
+/* NAME */
+.gtv-name {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================
+   FULLSCREEN OVERLAY
+========================= */
+.full-preview-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* prevent outer scroll */
+}
+
+/* CONTENT */
+.full-preview-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    height: 100%;
+}
+
+/* =========================
+   HEADER
+========================= */
+.preview-header-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.header-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.full-preview-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* SEPARATOR */
+.preview-separator {
+    border: none;
+    height: 1px;
+    background: #2a2a2a;
+    margin: 8px 0;
+}
+
+/* DESCRIPTION (reduced size) */
+.full-preview-desc {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    max-height: 60px;
+    overflow: hidden;
+}
+
+/* =========================
+   LIVE ROW
+========================= */
+.full-preview-live-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.live-row-icon {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* BUTTON */
+.live-row-button {
+    background: #e50914;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =========================
+   FULLSCREEN IFRAME
+========================= */
+.full-webview {
+    flex: 1;                 /* take all remaining space */
+    width: 100%;
+    border: none;
+    background: #000;
+}
+
+/* Remove focus outline */
+.full-webview:focus {
+    outline: none;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+.full-preview-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    z-index: 10000;
+}
+
+/* =========================
+   MOBILE OPTIMIZED
+========================= */
+@media (max-width: 768px) {
+    .full-preview-title {
+        font-size: 1.2rem;
+    }
+
+    .full-preview-desc {
+        display: none; /* hide description completely on mobile */
+    }
+}
+/* =========================
+   SKELETON LOADING
+========================= */
+
+.skeleton-card {
+    pointer-events: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* MATCHES .gtv-logo EXACTLY */
+.skeleton-image {
+    width: 100%;
+    aspect-ratio: 16 / 14; /* MUST match .gtv-logo */
+    border-radius: 12px;
+
+    background: linear-gradient(
+            90deg,
+            #1f1f1f 25%,
+            #2a2a2a 50%,
+            #1f1f1f 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.3s ease-in-out infinite;
+}
+
+/* MATCHES .gtv-name spacing */
+.skeleton-text {
+    height: 14px;
+    width: 70%;
+    margin: 8px auto 0;
+    border-radius: 6px;
+
+    background: linear-gradient(
+            90deg,
+            #1f1f1f 25%,
+            #2a2a2a 50%,
+            #1f1f1f 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+

@@ -11,6 +11,9 @@ body {
   font-family: "Roboto", sans-serif;
   background-color: #151515;
   color: white;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto; /* ✅ keep */
 }
 
 /* =============================
@@ -35,6 +38,88 @@ body {
 }
 
 
+/* =============================
+   NAVBAR LEFT + FILTER BUTTON
+============================= */
+
+.navbar-left{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+/* G-MAX logo */
+.logo{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:white;
+}
+
+/* FILTER BUTTON */
+.filter-button{
+  width:36px;
+  height:36px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:12px;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:all 0.25s ease;
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+          0 4px 10px rgba(0,0,0,0.25),
+          inset 0 1px 1px rgba(255,255,255,0.08);
+}
+
+/* hover effect */
+.filter-button:hover{
+  transform:translateY(-2px) scale(1.05);
+
+  background:rgba(255,255,255,0.14);
+
+  border-color:rgba(255,255,255,0.15);
+}
+
+/* icon size */
+.filter-button svg{
+  font-size:15px;
+}
+
+/* mobile adjustments */
+@media (max-width:768px){
+
+  .navbar-left{
+    gap:12px;
+  }
+
+  .filter-button{
+    width:32px;
+    height:32px;
+    border-radius:10px;
+  }
+
+  .filter-button svg{
+    font-size:13px;
+  }
+}
+.filter-button.active {
+  background: #4dbf00;
+  color: white;
+  box-shadow: 0 0 10px rgba(77,191,0,0.7);
+}
 
 .menu-list {
   display: flex;
@@ -97,7 +182,9 @@ body {
    CONTAINER
 ============================= */
 .container {
-  min-height: calc(100vh - 50px);
+  width: 100%;
+  min-height: 100%;
+  padding-bottom: 80px;
   background-color: transparent;
   color: white;
 }
@@ -229,7 +316,7 @@ body {
   width: 220px;
   height: 160px;
   object-fit: cover;
-  border-radius: 15px;
+  border-radius: 5px;
   transition: all 0.3s ease-in-out;
 }
 
@@ -270,7 +357,7 @@ body {
   background-color: rgba(0, 0, 0, 0.7);
   padding: 4px 10px;
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: bold;
 }
 
@@ -281,7 +368,7 @@ body {
   top: 35%;
   left: 15px;
   width: 200px;
-  font-size: 13px;
+  font-size: 8px;
   background-color: rgba(0, 0, 0, 0.7);
   padding: 6px 10px;
   border-radius: 6px;
@@ -291,7 +378,7 @@ body {
 .latest-movies .movie-list-item-button,
 .popular-trailers .movie-list-item-button,
 .new-releases .movie-list-item-button {
-  bottom: 20px;
+  bottom: 80px;
   left: 15px;
   padding: 10px 16px;
   background-color: #4dbf00;
@@ -361,7 +448,7 @@ body {
    SEE ALL BUTTON
 ============================= */
 .see-all-button {
-  background-color: #ff3f6c;
+  background-color: #1c1b22;
   color: #fff;
   font-weight: 600;
   border: none;
@@ -445,7 +532,7 @@ body {
    GENERAL APP PADDING
 ============================= */
 .app {
-  padding-bottom: 90px;
+  padding-bottom: 40px;
 }
 
 /* =============================
@@ -570,8 +657,8 @@ body {
   .latest-movies .movie-list-item-img,
   .popular-trailers .movie-list-item-img,
   .new-releases .movie-list-item-img {
-    width: 160px;
-    height: 120px;
+    width: 120px;
+    height: 200px;
   }
 
   .movie-list-item-desc,
@@ -665,6 +752,14 @@ body {
     background-color: #222;
   }
 }
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 16px; /* instead of 50px */
+  }
+}
+
+
 /* ================================
    MOBILE TEXT + SEE ALL BUTTON ADJUSTMENTS
 ================================== */
@@ -780,28 +875,500 @@ body {
     padding: 0 12px;
   }
 }
-/* MOBILE FOOTER: show only Home, Search, TV */
+/* MOBILE FOOTER: show only Home, Search, TV *//* MOBILE FOOTER: compact size */
 @media (max-width: 768px) {
+
   /* hide all footer icons first */
   .footer-bar .footer-icon {
     display: none;
   }
 
-  /* show only the ones you want */
-  .footer-bar .footer-icon:nth-child(1), /* faSearch */
-  .footer-bar .footer-icon:nth-child(2), /* faHome */
-  .footer-bar .footer-icon:nth-child(5)  /* faTv */
-  {
-    display: inline-block;
+  /* show only Search, Home, TV */
+  .footer-bar .footer-icon:nth-child(1),
+  .footer-bar .footer-icon:nth-child(2),
+  .footer-bar .footer-icon:nth-child(6),
+  .footer-bar .footer-icon:nth-child(5),
+  .footer-bar .footer-icon:nth-child(8){
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  /* space them evenly */
+  /* 🔽 REDUCE FOOTER HEIGHT */
   .footer-bar {
+    height: 48px;              /* 🔽 was ~60px */
+    padding: 0 20px;           /* 🔽 less horizontal padding */
     justify-content: space-between;
-    padding: 0 40px;
   }
 
+  /* 🔽 SMALLER ICONS */
   .footer-bar .footer-icon {
-    font-size: 1.8rem;
+    font-size: 1.4rem;         /* 🔽 was 1.8rem */
   }
+}
+
+/* ================================
+   REDUCE SECTION BOTTOM SPACING
+   (SAFE OVERRIDES)
+================================ */
+
+/* Featured section spacing */
+.featured-content {
+  padding-bottom: 30px;   /* was visually too tall */
+}
+
+/* All movie sections (Latest, Trailers, New Releases, etc.) */
+.movie-list-container {
+  margin-top: 30px;       /* 🔽 reduced from 50px */
+  padding-bottom: 10px;  /* subtle breathing room */
+}
+
+/* Section header spacing */
+.movie-list-header {
+  margin-bottom: 8px;    /* 🔽 reduced from 15px */
+}
+
+/* Prevent extra space below movie rows */
+.movie-list {
+  margin-bottom: 0;
+}
+
+/* Mobile fine-tuning */
+@media (max-width: 768px) {
+  .movie-list-container {
+    margin-top: 20px;     /* tighter on mobile */
+    padding-bottom: 6px;
+  }
+
+  .featured-content {
+    padding-bottom: 20px;
+  }
+}
+/* ================================
+   FIX MOBILE LEFT SPACE ISSUE
+================================ */
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .content-container {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+/* =============================
+   CONTENT TYPE BADGE
+============================= */
+
+.poster-wrapper {
+    position: relative;
+}
+
+.content-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    z-index: 5;
+}
+
+.content-badge.movie {
+    background: #e50914;
+}
+
+.content-badge.series {
+    background: #1f80e0;
+}
+
+.content-badge.trailer {
+    background: #ff9800;
+}
+/* ================================
+   STATIC TITLE BELOW POSTER
+================================ */
+
+.movie-title-static {
+  width: 220px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+  color: #ffffff;
+  text-align: left;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile size adjustment */
+@media (max-width: 940px) {
+  .movie-title-static {
+    width: 120px;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+}
+
+/*hurmebr click outside */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 999;
+}
+
+/* ==========================
+   VIDEO HUB CATEGORY
+========================== */
+.videohub-preview {
+  margin: 30px 0;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #bbb;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* container */
+.videohub-boxes {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+}
+
+/* main box */
+.videohub-box {
+  position: relative;
+  min-width: 140px;
+  height: 90px;
+  border-radius: 12px;
+  overflow: visible;
+  cursor: pointer;
+  transition: 0.3s;
+
+  animation: floatRotate 6s ease-in-out infinite;
+}
+/* hover */
+.videohub-box:hover {
+  transform: translateY(-4px);
+}
+
+/* main image */
+.main-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  position: relative;
+  z-index: 3;
+}
+
+/* fake layer 1 */
+.videohub-box::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 2;
+}
+
+/* fake layer 2 */
+.videohub-box::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 1;
+}
+
+/* title overlay */
+.videohub-box span {
+  position: absolute;
+  bottom: 6px;
+  left: 10px;
+  font-weight: bold;
+  color: white;
+  z-index: 4;
+  font-size: 13px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+@keyframes floatRotate {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(4px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+/* =========================
+   SUBSCRIPTION OVERLAY
+========================= */
+.subscription-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+/* =========================
+   MODAL BOX
+========================= */
+.subscription-modal {
+  width: 92%;
+  max-width: 420px;
+
+  background: #121212;
+  color: #fff;
+
+  border-radius: 18px;
+  padding: 24px 20px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+  animation: popIn 0.25s ease-out;
+}
+
+/* =========================
+   TITLE
+========================= */
+.subscription-modal h2 {
+  margin-bottom: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================
+   PLAN OPTIONS
+========================= */
+.subscription-modal label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+  margin-bottom: 10px;
+
+  border-radius: 10px;
+  background: #1e1e1e;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.subscription-modal label:hover {
+  background: #252525;
+  border-color: #333;
+}
+
+/* radio button */
+.subscription-modal input[type="radio"] {
+  transform: scale(1.2);
+  accent-color: #e50914; /* Netflix red vibe */
+}
+
+/* =========================
+   BUTTON WRAPPER
+========================= */
+.subscription-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.subscription-buttons button {
+  flex: 1;
+
+  padding: 12px;
+  border-radius: 10px;
+
+  border: none;
+  cursor: pointer;
+
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+/* cancel */
+.subscription-buttons button:first-child {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.subscription-buttons button:first-child:hover {
+  background: #3a3a3a;
+}
+
+/* continue */
+.subscription-buttons button:last-child {
+  background: #e50914;
+  color: #fff;
+}
+
+.subscription-buttons button:last-child:hover {
+  background: #ff1a25;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes popIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   LOGIN / REGISTER INPUTS
+========================= */
+
+.subscription-input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+
+  background: #1e1e1e;
+  color: #fff;
+
+  border: 1px solid #333;
+  border-radius: 10px;
+
+  outline: none;
+  font-size: 14px;
+
+  transition: 0.2s ease;
+}
+
+.subscription-input:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.2);
+}
+
+.subscription-input::placeholder {
+  color: #999;
+}
+
+/* =========================
+   LOGIN LINKS
+========================= */
+
+.auth-link {
+  margin-top: 15px;
+  text-align: center;
+
+  color: #e50914;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   NAVBAR LOGOUT BUTTON
+========================= */
+
+.navbar-right button {
+  background: rgba(229, 9, 20, 0.15);
+  color: #fff;
+
+  border: 1px solid rgba(229, 9, 20, 0.4);
+  border-radius: 8px;
+
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+/* hover effect */
+.navbar-right button:hover {
+  background: #e50914;
+  border-color: #e50914;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.4);
+}
+
+/* active click */
+.navbar-right button:active {
+  transform: scale(0.95);
+}
+
+
+.auth-wrapper {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
 }

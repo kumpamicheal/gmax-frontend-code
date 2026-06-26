@@ -1,0 +1,349 @@
+:root {
+    --bg-main: #0a0a0c;
+    --bg-surface: #121215;
+    --bg-field: #18181c;
+    --brand-red: #e50914;
+    --brand-red-glow: rgba(229, 9, 20, 0.35);
+    --brand-gold: #d4af37;
+    --brand-gold-glow: rgba(212, 175, 55, 0.25);
+    --google-blue: #4285f4;
+    --text-pure: #ffffff;
+    --text-secondary: #8e8e9f;
+    --text-dim: #52525e;
+}
+
+html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Global Container Rules */
+.phone-container {
+    width: 100%;
+    max-width: 412px;
+    height: 100vh;
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    border-radius: 40px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.login-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 44px 28px 36px 28px;
+}
+
+/* Header Config */
+.brand-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.brand-logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--text-pure);
+}
+
+.brand-logo span {
+    color: var(--brand-red);
+    text-shadow: 0 0 15px var(--brand-red-glow);
+}
+
+.tagline {
+    color: var(--text-dim);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* Tab Workflow Controller */
+.flow-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: var(--bg-surface);
+    padding: 6px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 10px 0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+    background-color: var(--bg-field);
+    color: var(--text-pure);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Generic Inner Forms Structure */
+.flow-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.flow-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 16px;
+    color: var(--text-dim);
+    transition: color 0.3s ease;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background-color: var(--bg-field);
+    border: 1px solid #222226;
+    border-radius: 12px;
+    padding: 14px 16px 14px 46px;
+    color: var(--text-pure);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.08);
+}
+
+.input-wrapper input:focus + i {
+    color: var(--brand-red);
+}
+
+/* Universal Action Buttons Layout */
+.btn-action {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background-color: var(--brand-red);
+    color: var(--text-pure);
+    box-shadow: 0 6px 20px var(--brand-red-glow);
+}
+
+.primary-btn:hover {
+    background-color: #f6131f;
+    transform: translateY(-1px);
+}
+
+/* Google Flow Card Extensions */
+.google-profile-card {
+    background-color: var(--bg-surface);
+    border: 1px solid #1f1f24;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.g-avatar {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(66, 133, 244, 0.1);
+    color: var(--google-blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.g-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.g-status {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-pure);
+}
+
+.g-secure-text {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.google-btn {
+    background-color: #ffffff;
+    color: #121212;
+}
+
+.google-btn:hover {
+    background-color: #e5e5e5;
+    transform: translateY(-1px);
+}
+
+/* Premium VIP Payment Tier Elements */
+.premium-tier-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.tier-card {
+    background-color: var(--bg-surface);
+    border: 1px solid #222226;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.tier-card input[type="radio"] {
+    accent-color: var(--brand-gold);
+    width: 18px;
+    height: 18px;
+    margin-right: 14px;
+}
+
+.tier-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tier-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-pure);
+}
+
+.tier-perks {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.tier-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-pure);
+}
+
+.tier-card.selected {
+    border-color: var(--brand-gold);
+    background-color: rgba(212, 175, 55, 0.03);
+    box-shadow: 0 0 20px var(--brand-gold-glow);
+}
+
+.best-value-badge {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background-color: var(--brand-gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.premium-btn {
+    background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+    color: #000000;
+    font-weight: 700;
+    box-shadow: 0 6px 20px var(--brand-gold-glow);
+}
+
+.premium-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+/* Micro Animations Setup */
+.fade-in {
+    animation: fadeInAnimation 0.3s ease forwards;
+}
+
+@keyframes fadeInAnimation {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.signup-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.signup-text a {
+    color: var(--text-pure);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.signup-text a:hover {
+    color: var(--brand-red);
+}

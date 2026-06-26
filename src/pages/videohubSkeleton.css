@@ -1,0 +1,73 @@
+/* container */
+.videohub-preview {
+    margin: 30px 0;
+    padding: 0 20px;
+}
+
+/* title skeleton */
+.section-title-skeleton {
+    width: 120px;
+    height: 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    background: #2a2a2a;
+}
+
+/* same layout as real boxes */
+.videohub-boxes {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden; /* 🔥 VERY IMPORTANT */
+    width: 100%;
+    touch-action: pan-x;
+}
+/* skeleton box EXACT same size as real */
+.videohub-box-skeleton {
+    min-width: 140px;
+    height: 90px;
+    flex-shrink: 0; /* 🔥 REQUIRED */
+    border-radius: 12px;
+    background: #1e1e1e;
+    position: relative;
+    overflow: hidden;
+}
+
+/* fake label */
+.skeleton-label {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    width: 60px;
+    height: 10px;
+    border-radius: 4px;
+    background: #2c2c2c;
+}
+
+/* shimmer effect */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.06),
+            transparent
+    );
+    animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        left: 150%;
+    }
+}

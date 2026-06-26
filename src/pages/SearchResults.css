@@ -1,0 +1,81 @@
+/* Container for all search results */
+.search-results {
+    position: absolute;       /* float over content */
+    top: 100%;                /* right below the search bar */
+    left: 0;
+    right: 0;
+    max-height: 400px;        /* scroll if too many */
+    overflow-y: auto;
+    background: #1a1a1a;      /* dark background */
+    border: 1px solid #333;
+    border-radius: 8px;
+    z-index: 1000;
+    padding: 8px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Each search result item */
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-result-item:hover {
+    background: #333;          /* hover effect */
+}
+
+/* Thumbnail image */
+.search-result-item img {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+/* Text container */
+.search-result-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title */
+.search-result-item h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Type (Movie / Series) */
+.search-result-item p {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* Empty state */
+.search-empty {
+    padding: 12px;
+    color: #aaa;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Scrollbar styling (optional) */
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}

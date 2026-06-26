@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">G-MAX</string>
+    <string name="title_activity_main">G-MAX</string>
+    <string name="package_name">com.gmax.app</string>
+    <string name="custom_url_scheme">com.gmax.app</string>
+</resources>

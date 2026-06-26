@@ -1,0 +1,76 @@
+/* ==============================
+   FEATURED SKELETON (FULL WIDTH)
+   ============================== */
+
+.featured-skeleton {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    min-height: 320px;
+    background: #222;
+    overflow: hidden;
+}
+
+/* background shimmer */
+.featured-skeleton-bg {
+    position: absolute;
+    inset: 0;
+    background: #333;
+}
+
+.featured-skeleton-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.2),
+            transparent
+    );
+    animation: shimmer 1.4s infinite;
+}
+
+/* content placeholders */
+.featured-skeleton-content {
+    position: absolute;
+    bottom: 15%;
+    left: 6%;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.featured-skeleton-title {
+    width: 70%;
+    height: 32px;
+    background: #444;
+    border-radius: 6px;
+}
+
+.featured-skeleton-desc {
+    width: 100%;
+    height: 18px;
+    background: #444;
+    border-radius: 6px;
+}
+
+.featured-skeleton-button {
+    width: 140px;
+    height: 40px;
+    background: #444;
+    border-radius: 20px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .featured-skeleton {
+        height: 45vh;
+    }
+
+    .featured-skeleton-content {
+        width: 85%;
+        left: 8%;
+    }
+}

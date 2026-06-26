@@ -1,0 +1,242 @@
+/* =========================
+   PROMO CONTAINER (FIXED)
+========================= */
+.gmax-promo-container{
+    position:relative;
+    width:100%;
+
+    padding:8px 2px;     /* 🔥 reduced height */
+    margin-top:0px;            /* 🔥 lifted up */
+
+    background:linear-gradient(
+            180deg,
+            rgba(0,0,0,0.2),
+            rgba(5,5,5,0.95)
+    );
+
+    border-radius:14px;
+
+    overflow:visible;           /* 🔥 particles visible */
+    text-align:center;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+/* =========================
+   CONTENT LAYER FIX
+========================= */
+.gmax-promo-content{
+    position:relative;
+    z-index:2; /* 🔥 above particles */
+}
+
+/* =========================
+   TITLE + BUTTON ROW
+========================= */
+.gmax-title-wrapper{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;   /* 🔥 clean layout */
+    gap:8px;
+
+    width:100%;
+    max-width:320px;
+
+    margin-bottom:4px;
+}
+
+/* =========================
+   TITLE
+========================= */
+.gmax-title{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:1.5px;
+
+    background:linear-gradient(
+            90deg,
+            #ff004c,
+            #ff8a00,
+            #ff004c
+    );
+
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:gmaxGlow 6s linear infinite, titlePulse 1.5s infinite;
+    margin:0;
+}
+
+/* =========================
+   PLAY BUTTON
+========================= */
+.gmax-play-button{
+    background: linear-gradient(90deg,#ff004c,#ff8a00);
+    border:none;
+    border-radius:50%;
+
+    width:50px;
+    height:50px;
+    font-size:22px;
+
+    color:white;
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    box-shadow: 0 0 12px rgba(255,0,76,0.6), 0 0 20px rgba(255,138,0,0.6);
+    animation: playPulse 1.5s infinite;
+}
+
+.gmax-play-button:hover{
+    transform: scale(1.12);
+}
+
+/* =========================
+   DOWNLOAD BUTTON
+========================= */
+.gmax-download-button{
+    position:relative;
+
+    padding:8px 14px;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+
+    color:#fff;
+
+    background: linear-gradient(
+            90deg,
+            rgba(0,200,83,0.15),
+            rgba(0,230,118,0.15)
+    );
+
+    border:1px solid rgba(0,200,83,0.5);
+    border-radius:20px;
+
+    cursor:pointer;
+    overflow:hidden;
+
+    transition:all 0.3s ease;
+
+    box-shadow:
+            0 0 6px rgba(0,200,83,0.3),
+            0 0 10px rgba(0,230,118,0.3);
+}
+
+.gmax-download-button:hover{
+    transform: scale(1.05);
+}
+
+/* 🔥 REMOVE BIG PUSH */
+.gmax-download-wrapper{
+    margin-left:0;   /* FIXED */
+}
+
+/* =========================
+   PARTICLES FIX
+========================= */
+.gmax-particles{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:0; /* 🔥 behind content */
+}
+
+.gmax-particles span{
+    position:absolute;
+    display:block;
+    width:5px;
+    height:5px;
+    background:rgba(255,255,255,0.5);
+    border-radius:50%;
+    animation:particleFloat 12s linear infinite;
+}
+
+/* particle positions */
+.gmax-particles span:nth-child(1){left:5%;animation-delay:0s}
+.gmax-particles span:nth-child(2){left:10%;animation-delay:2s}
+.gmax-particles span:nth-child(3){left:20%;animation-delay:4s}
+.gmax-particles span:nth-child(4){left:30%;animation-delay:1s}
+.gmax-particles span:nth-child(5){left:40%;animation-delay:3s}
+.gmax-particles span:nth-child(6){left:50%;animation-delay:5s}
+.gmax-particles span:nth-child(7){left:60%;animation-delay:2s}
+.gmax-particles span:nth-child(8){left:70%;animation-delay:6s}
+.gmax-particles span:nth-child(9){left:80%;animation-delay:3s}
+.gmax-particles span:nth-child(10){left:90%;animation-delay:4s}
+
+/* animation */
+@keyframes particleFloat{
+    0%{ top:100%; opacity:0; transform:scale(.5); }
+    20%{ opacity:.6; }
+    80%{ opacity:.6; }
+    100%{ top:-10%; opacity:0; transform:scale(1.5); }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes gmaxGlow{
+    0%{background-position:0%}
+    100%{background-position:200%}
+}
+
+@keyframes playPulse{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.05); }
+    100%{ transform: scale(1); }
+}
+
+@keyframes titlePulse{
+    0%{ text-shadow: 0 0 5px #ff004c, 0 0 10px #ff8a00; }
+    50%{ text-shadow: 0 0 12px #ff004c, 0 0 18px #ff8a00; }
+    100%{ text-shadow: 0 0 5px #ff004c, 0 0 10px #ff8a00; }
+}
+
+/* =========================
+   MOBILE FIX (CRITICAL)
+========================= */
+@media screen and (max-width:480px){
+
+    .gmax-promo-container{
+        padding:10px 8px;
+        margin-top:10px;
+    }
+
+    .gmax-title{
+        font-size:16px;
+    }
+
+    .gmax-play-button{
+        width:36px;
+        height:36px;
+        font-size:16px;
+    }
+
+    .gmax-download-button{
+        padding:6px 10px;
+        font-size:9px;
+    }
+
+    .gmax-title-wrapper{
+        max-width:260px;
+        gap:6px;
+    }
+}
+
+/* =========================
+   WRAPPER
+========================= */
+.gmax-wrapper {
+    margin:4px 0;   /* 🔥 tight top + bottom */
+    display:flex;
+    justify-content:center;
+}

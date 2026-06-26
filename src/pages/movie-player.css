@@ -1,0 +1,382 @@
+/* =========================
+   GLOBAL FULLSCREEN BASE
+========================= */
+.fullscreen-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+/* =========================
+   PLAYER CONTAINER (MAIN STAGE)
+========================= */
+.player-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, #111 0%, #000 70%);
+    overflow: hidden;
+}
+
+/* =========================
+   VIDEO WRAPPER
+========================= */
+.fullscreen-video-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* VIDEO (NETFLIX STYLE IMMERSION)
+========================= */
+.fullscreen-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: black;
+    filter: brightness(1.05) contrast(1.1);
+}
+
+/* =========================
+   TOP BUTTONS (BACK / EXPAND)
+========================= */
+.player-buttons {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    gap: 12px;
+    z-index: 50;
+}
+
+.expand-btn,
+.close-btn {
+    background: rgba(20, 20, 20, 0.6);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: 0.2s ease;
+}
+
+.expand-btn:hover,
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================
+   CONTROLS LAYER (BOTTOM BAR)
+========================= */
+.video-controls {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    z-index: 30;
+}
+
+/* =========================
+   CONTROL ROW
+========================= */
+.controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* BUTTONS
+========================= */
+.skip-btn,
+.play-pause-btn,
+.mute-btn {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 18px;
+}
+
+.play-pause-btn {
+    font-size: 26px;
+}
+
+.skip-btn:hover,
+.play-pause-btn:hover,
+.mute-btn:hover {
+    background: rgba(229,9,20,0.6);
+    transform: scale(1.15);
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+.progress-bar {
+    width: 45%;
+    height: 4px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    accent-color: #e50914;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.progress-bar:hover {
+    height: 6px;
+}
+
+/* =========================
+   TIME DISPLAY
+========================= */
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* =========================
+   MOVIE META (TITLE AREA)
+========================= */
+.movie-meta {
+    position: absolute;
+    bottom: 120px;
+    left: 24px;
+    color: white;
+    max-width: 60%;
+    z-index: 20;
+}
+
+.movie-title {
+    font-size: 34px;
+    font-weight: 800;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.movie-description {
+    font-size: 14px;
+    opacity: 0.75;
+    line-height: 1.4;
+    max-width: 500px;
+}
+
+/* =========================
+   OTHER MOVIES (RIGHT PANEL)
+========================= */
+.other-movies-vertical {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 260px;
+    height: 100%;
+    background: rgba(10,10,10,0.75);
+    backdrop-filter: blur(14px);
+    border-left: 1px solid rgba(255,255,255,0.08);
+    box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+    padding: 16px;
+    overflow-y: auto;
+    z-index: 25;
+}
+
+.other-movies-vertical h3 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.other-movie-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.other-movie-item:hover {
+    transform: scale(1.05);
+}
+
+.other-movie-poster {
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.other-movie-item:hover .other-movie-poster {
+    transform: scale(1.08);
+}
+
+.other-movie-title {
+    color: white;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* =========================
+   LOADING SPINNER
+========================= */
+.gate-overlay {
+    position: absolute;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* =========================
+   AD OVERLAY
+========================= */
+.ad-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 18px;
+    z-index: 100;
+}
+
+/* =========================
+   DOWNLOAD MODAL
+========================= */
+.download-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.download-modal {
+    background: #111;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+}
+
+.download-modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.cancel-btn,
+.continue-btn {
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.cancel-btn {
+    background: #333;
+    color: white;
+}
+
+.continue-btn {
+    background: #e50914;
+    color: white;
+}
+
+/* =========================
+   MOBILE NETFLIX MODE
+========================= */
+@media (max-width: 768px) {
+
+    .fullscreen-video-wrapper video {
+        object-fit: cover;
+    }
+
+    .other-movies-vertical {
+        position: absolute;
+        bottom: 0;
+        top: auto;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 160px;
+
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 10px;
+        padding: 10px;
+
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .other-movie-item {
+        min-width: 120px;
+        flex-shrink: 0;
+    }
+
+    .movie-title {
+        font-size: 18px;
+    }
+
+    .movie-meta {
+        bottom: 100px;
+        left: 12px;
+        right: 12px;
+        max-width: 90%;
+    }
+
+    .video-controls {
+        padding: 12px;
+    }
+
+    .progress-bar {
+        width: 100%;
+    }
+
+    .expand-btn,
+    .close-btn {
+        padding: 8px;
+    }
+
+    .download-modal {
+        width: 90%;
+    }
+}

@@ -1,0 +1,27 @@
+/* Floating banner for desktop and mobile */
+.floating-banner {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;           /* desktop default */
+    width: 120px;
+    z-index: 1000;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    background: white;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+    .floating-banner {
+        width: 90px;
+        bottom: 10px;
+        right: auto;        /* remove right for mobile */
+        left: 10px;         /* float bottom-left */
+    }
+}

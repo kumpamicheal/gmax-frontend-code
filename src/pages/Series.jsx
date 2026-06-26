@@ -1,75 +1,129 @@
 import { useState, useEffect, useRef } from "react";
-import FullScreenPlayer from "./FullScreenPlayer";
 import SkeletonCard from "./SkeletonCard";
 
 import "./Series.css";
 
 const encodeUrl = (url) => (url ? encodeURI(url) : "");
-
-export default function Series({ searchQuery }) {
+export default function Series({
+                                   searchQuery,
+                                   globalFilter,
+                                   onSeriesChange,
+                                   showFilters,
+                                   setAllFilters
+                               }){
+    const API_BASE = import.meta.env.VITE_API_URL; // 🌟 needed here
     const [seriesList, setSeriesList] = useState([]);
-    const [selectedSeries, setSelectedSeries] = useState(null);
-    const [selectedEpisode, setSelectedEpisode] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [loadingMore, setLoadingMore] = useState(false);
 
-    const genreContainerRef = useRef(null);
-    const [genreFilter, setGenreFilter] = useState(""); // clicked genre
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
+    const [page, setPage] = useState(1);
+    const [hasMore, setHasMore] = useState(true);
 
-    const seriesPerPage = 20;
-    const genres = ["Non-Translated", "Translated-Enjogerere"];
+    const fetchingRef = useRef(false);
 
-    // 🔥 Fetch paginated series
+    const fetchSeries = async () => {
+
+        if (fetchingRef.current || !hasMore) return;
+
+        fetchingRef.current = true;
+
+        if (page > 1) setLoadingMore(true);
+        else setLoading(true);
+
+        try {
+            const res = await fetch(
+                `${API_BASE}/api/series?page=${page}&limit=30`
+            );
+
+            if (!res.ok) throw new Error("Failed to fetch series");
+
+            const result = await res.json();
+
+            const seriesArray = result.series || [];
+
+            const sortedSeries = [...seriesArray].sort(
+                (a, b) =>
+                    new Date(b.uploadedAt || b.lastModified) -
+                    new Date(a.uploadedAt || a.lastModified)
+            );
+
+            const basicSeries = sortedSeries.map((item) => ({
+                season: item.season,
+                poster: encodeUrl(item.poster),
+                episodes: [],
+                title: item.season,
+                description: "",
+                genre: "",
+                hasMeta: false,
+                uploadedAt: item.uploadedAt,
+                lastModified: item.lastModified
+            }));
+
+            setSeriesList(prev => {
+                const map = new Map();
+
+                prev.forEach(s => map.set(s.season, s));
+                basicSeries.forEach(s => map.set(s.season, s));
+
+                return Array.from(map.values());
+            });
+
+            setHasMore(result.hasMore);
+            setPage(prev => prev + 1);
+
+        } catch (err) {
+            console.error("Failed to fetch series:", err);
+        } finally {
+            setLoading(false);
+            setLoadingMore(false);
+            fetchingRef.current = false;
+        }
+    };
+
+
     useEffect(() => {
-        const fetchSeries = async () => {
-            setLoading(true);
-            try {
-                const API_BASE = import.meta.env.VITE_API_URL;
-                const res = await fetch(
-                    `${API_BASE}/api/series?page=${currentPage}&limit=${seriesPerPage}`
-                );
-                const result = await res.json();
-                const seriesArray = result.data || [];
-                const totalItems = result.total || seriesArray.length;
-
-                if (seriesArray.length === 0) {
-                    setSeriesList([]);
-                    setTotalPages(0);
-                    return;
-                }
-
-                const resMeta = await fetch(`${API_BASE}/api/series-metadata/all`);
-                const metaData = await resMeta.json();
-
-                const merged = seriesArray.map((item) => {
-                    const meta = metaData.find((m) => m.seriesName === item.season);
-                    return {
-                        season: item.season,
-                        poster: encodeUrl(item.poster),
-                        episodes: (item.episodes || []).map(encodeUrl),
-                        title: meta?.seriesName || item.season,
-                        description: meta?.description || "",
-                    };
-                });
-
-                setSeriesList(merged);
-                setTotalPages(Math.ceil(totalItems / seriesPerPage));
-            } catch (err) {
-                console.error("Failed to fetch series:", err);
-                setSeriesList([]);
-                setTotalPages(0);
-            } finally {
-                setLoading(false);
-            }
-        };
-
         fetchSeries();
-    }, [currentPage]);
+    }, []); // initial fetch only
+    const handlePosterClick = async (series) => {
+        setLoadingEpisode(true);
+        try {
+            // 1️⃣ Fetch first episode + total episodes from backend
+            const res = await fetch(`${API_BASE}/api/series/${series.season}/init`);
+            if (!res.ok) throw new Error("Failed to fetch series init");
 
-    const handlePosterClick = (series) => {
-        setSelectedSeries(series);
-        setSelectedEpisode(series.episodes[0]);
+            const result = await res.json();
+            const firstEpisode = encodeUrl(result.firstEpisode || "");
+            const totalEpisodes = result.totalEpisodes || 1;
+
+            // 2️⃣ Initialize episodes array with placeholders
+            const episodes = Array(totalEpisodes).fill(null);
+            episodes[0] = firstEpisode; // first episode URL
+
+            // 3️⃣ Update series object in state
+            const updatedSeries = {
+                ...series,
+                season: series.season,
+                episodes,
+                totalEpisodes,
+                currentEpisode: firstEpisode,
+                currentEpisodeIndex: 0,
+            };
+
+            // 4️⃣ Update series list in state
+            setSeriesList(prev =>
+                prev.map(s => s.season === series.season ? updatedSeries : s)
+            );
+
+            // 5️⃣ Pass to fullscreen player
+            if (typeof onSeriesChange === "function") {
+                onSeriesChange(updatedSeries);
+            }
+
+        } catch (err) {
+            console.error("Failed to fetch first episode:", err);
+        } finally {
+            setLoadingEpisode(false);
+        }
     };
 
     const getRandomSeries = (current) =>
@@ -78,51 +132,76 @@ export default function Series({ searchQuery }) {
             .sort(() => 0.5 - Math.random())
             .slice(0, 6);
 
-    // Click outside genre container clears active genre
     useEffect(() => {
-        const handleClickOutside = (e) => {
+        const handleScroll = () => {
             if (
-                genreContainerRef.current &&
-                !genreContainerRef.current.contains(e.target)
+                window.innerHeight + window.scrollY >=
+                document.body.offsetHeight - 300
             ) {
-                setGenreFilter("");
+                if (!loading && !loadingMore && hasMore)
+                    fetchSeries();
             }
-        };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
+        }
 
-    // 🔹 Filter series locally by genre + universal search
-    const filteredSeries = seriesList.filter((s) => {
-        const matchesGenre = !genreFilter || s.genre === genreFilter;
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, [loading, hasMore]);
+
+
+
+    //DYNAMIC FILTER BOXES DETECTS FROM TITLE
+    // 🔥 Dynamic filters from title names
+    const dynamicFilters = [...new Set(
+        seriesList.flatMap(series => {
+            const title = series.title?.toLowerCase() || "";
+
+            const filters = [];
+
+            // 🔥 Detect Non-Translated anywhere in title
+            if (title.includes("non-translated") || title.includes("non translated")) {
+                filters.push("Non-Translated");
+            }
+
+            // 🔥 Detect VJ name (e.g vj-junior, vj emmy, vj-sn1 etc)
+            const vjMatch = title.match(/vj[-\s]?([a-z0-9]+)/i);
+            if (vjMatch) {
+                filters.push(`VJ-${vjMatch[1].toUpperCase()}`);
+            }
+
+            return filters;
+        })
+    )];
+
+    // =======================
+// FILTER SERIES
+// =======================
+    const filteredSeries = seriesList.filter((series) => {
+
         const matchesSearch =
             !searchQuery ||
-            s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            s.description?.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesGenre && matchesSearch;
+            series.title.toLowerCase().includes(searchQuery.toLowerCase());
+
+        const matchesGlobal =
+            !globalFilter ||
+            (
+                (series.filters &&
+                    series.filters.some(f =>
+                        f.toLowerCase() === globalFilter.toLowerCase()
+                    )) ||
+
+                (series.genre &&
+                    series.genre.toLowerCase() === globalFilter.toLowerCase())
+            );
+
+        return matchesSearch && matchesGlobal;
+
     });
 
     return (
         <>
 
-            {/* Genre boxes */}
-            <div className="genre-filter-container" ref={genreContainerRef}>
-                {genres.map((g) => (
-                    <div
-                        key={g}
-                        className={`genre-box ${genreFilter === g ? "active" : ""}`}
-                        onClick={(e) => {
-                            e.stopPropagation(); // ✅ prevents global click interference
-                            setGenreFilter(genreFilter === g ? "" : g);
-                        }}
-                    >
-                        {g}
-                    </div>
-                ))}
-            </div>
-
             <div className="series-page">
-                {loading && (
+                {loading && seriesList.length === 0 && (
                     <div className="series-list">
                         {Array.from({ length: 12 }).map((_, i) => (
                             <SkeletonCard key={i} />
@@ -131,15 +210,40 @@ export default function Series({ searchQuery }) {
                 )}
 
                 <div className="series-list">
-                    {filteredSeries.map((series, idx) => (
-                        <div key={idx} className="series-item">
+                    {filteredSeries.map((series) => (
+                        <div
+                            key={series._id || series.season + series.poster}
+                            className="series-item"
+                        >
                             <div className="poster-container">
                                 <img
                                     src={series.poster}
                                     alt={series.title}
                                     className="series-poster"
                                     loading="lazy"
+                                    onError={(e) => {
+                                        e.target.onerror = null;
+                                        e.target.src = "/placeholder.jpg";
+                                    }}
                                 />
+
+                                {series.genre && (
+                                    <div
+                                        className={`genre-sticker ${series.genre === "Translated-Vjs" ? "vjs" : "non-vjs"}`}
+                                        onClick={() => {
+                                            setSeriesList(prev =>
+                                                prev.map(s =>
+                                                    s.season === series.season
+                                                        ? { ...s, marked: !s.marked }
+                                                        : s
+                                                )
+                                            );
+                                        }}
+                                    >
+                                        {series.genre}
+                                    </div>
+                                )}
+
                                 <div className="watch-overlay">
                                     <button
                                         className="featured-button"
@@ -159,37 +263,10 @@ export default function Series({ searchQuery }) {
                     ))}
                 </div>
 
-                {/* Pagination */}
-                {totalPages > 1 && (
-                    <div className="pagination">
-                        {Array.from({ length: totalPages }, (_, i) => (
-                            <button
-                                key={i}
-                                className={`page-btn ${currentPage === i + 1 ? "active" : ""}`}
-                                onClick={() => setCurrentPage(i + 1)}
-                            >
-                                {i + 1}
-                            </button>
-                        ))}
+                {loadingMore && (
+                    <div className="bottom-loader">
+                        <div className="spinner"></div>
                     </div>
-                )}
-
-                {/* Fullscreen player */}
-                {selectedSeries && selectedEpisode && (
-                    <FullScreenPlayer
-                        episodes={selectedSeries.episodes}
-                        currentEpisode={selectedEpisode}
-                        relatedSeries={getRandomSeries(selectedSeries)}
-                        onEpisodeChange={setSelectedEpisode}
-                        onSeriesChange={(series) => {
-                            setSelectedSeries(series);
-                            setSelectedEpisode(series.episodes[0]);
-                        }}
-                        onClose={() => {
-                            setSelectedSeries(null);
-                            setSelectedEpisode(null);
-                        }}
-                    />
                 )}
             </div>
         </>

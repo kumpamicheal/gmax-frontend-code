@@ -1,0 +1,512 @@
+/* =========================
+   SHOP PAGE
+========================= */
+.shop-page {
+    padding: 20px;
+    color: #fff;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.shop-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.shop-header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.shop-header p {
+    color: #bdbdbd;
+}
+
+/* =========================
+   LOADING / EMPTY
+========================= */
+.loading,
+.empty-shop {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 18px;
+}
+
+/* =========================
+   SHOP GRID
+========================= */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    justify-content: center;
+    align-items: start;
+    margin-top: 10px;
+}
+
+/* =========================
+   SHOP CARD
+========================= */
+.shop-card {
+    display: flex;
+    justify-content: center;
+    background: none;
+}
+
+/* =========================
+   POSTER CONTAINER
+========================= */
+.shop-poster-container {
+    position: relative;
+    width: 100%;
+    max-width: 160px;
+    aspect-ratio: 2 / 3;
+    margin: 0 auto;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    transition: transform 0.25s ease;
+    will-change: transform;
+
+    cursor: pointer;
+}
+
+.shop-poster-container:hover {
+    transform: translateZ(0) scale(1.03);
+}
+
+/* =========================
+   POSTER IMAGE
+========================= */
+.shop-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   WATCH OVERLAY
+========================= */
+.shop-watch-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+}
+
+.shop-poster-container:hover .shop-watch-overlay {
+    opacity: 1;
+}
+
+.shop-watch-btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+
+    color: #fff;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    border: 2px solid #fff;
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition:
+            transform 0.2s ease,
+            background 0.3s ease;
+}
+
+.shop-watch-btn:hover {
+    transform: scale(1.08);
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* =========================
+   META OVERLAY
+========================= */
+.shop-meta-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 6px 8px;
+
+    background: linear-gradient(
+            to top,
+            rgba(0,0,0,0.85),
+            rgba(0,0,0,0.1)
+    );
+
+    text-align: left;
+    z-index: 1;
+}
+
+.shop-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.shop-type {
+    display: inline-block;
+    margin-top: 4px;
+
+    font-size: 0.65rem;
+
+    background: rgba(255,0,0,0.8);
+    color: white;
+
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* =========================
+   TYPE STICKER
+========================= */
+.genre-sticker {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+
+    padding: 2px 6px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    border-radius: 3px;
+
+    color: white;
+
+    z-index: 10;
+    user-select: none;
+}
+
+.genre-sticker.movie {
+    background: #4caf50;
+}
+
+.genre-sticker.series {
+    background: #2196f3;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 600px) {
+
+    .shop-page {
+        padding: 6px;
+    }
+
+    .shop-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 0;
+    }
+
+    .shop-poster-container {
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    .shop-watch-btn {
+        padding: 4px 6px;
+        font-size: 0.55rem;
+        border-width: 1px;
+    }
+
+    .shop-meta-overlay {
+        padding: 3px 5px;
+    }
+
+    .shop-title {
+        font-size: 0.55rem;
+    }
+
+    .shop-type {
+        font-size: 0.45rem;
+        padding: 1px 4px;
+    }
+
+    .genre-sticker {
+        font-size: 8px;
+        padding: 1px 4px;
+    }
+}
+/* =========================
+   MODAL OVERLAY
+========================= */
+.shop-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 10px;
+}
+/* =========================
+   MODAL BOX
+========================= */
+.shop-modal {
+    width: 100%;
+    max-width: 450px;
+    background: #111;
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    animation: popupScale 0.25s ease;
+
+    /* NEW */
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+@keyframes popupScale {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+.shop-close-btn {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* =========================
+   POSTER
+========================= */
+.shop-modal-poster {
+    width: 160px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   TITLE
+========================= */
+.shop-modal h2 {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.shop-modal p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   PLANS CONTAINER
+========================= */
+.subscription-plans {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    /* NEW */
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+/* =========================
+   PLAN CARD
+========================= */
+.plan-card {
+    background: #1a1a1a;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.plan-card:hover {
+    background: #222;
+}
+
+.plan-card h4 {
+    color: white;
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.plan-card span {
+    color: #00d26a;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* =========================
+   ACTIVE PLAN
+========================= */
+.plan-card.active {
+    border-color: #00d26a;
+    background: #16281d;
+}
+
+/* =========================
+   CONTINUE BUTTON
+========================= */
+.continue-payment-btn {
+    width: 100%;
+    border: none;
+    background: #00d26a;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.continue-payment-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 600px) {
+
+    .shop-modal-overlay {
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .shop-modal {
+        width: 95%;
+        max-width: 400px;
+
+        border-radius: 20px;
+
+        max-height: 85vh;
+        overflow-y: auto;
+
+        padding: 16px;
+    }
+
+    .shop-modal-poster {
+        width: 110px;
+        height: 160px;
+        margin-bottom: 10px;
+    }
+
+    .shop-modal h2 {
+        font-size: 18px;
+    }
+
+    .shop-modal p {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .subscription-plans {
+        gap: 8px;
+        max-height: 280px;
+        overflow-y: auto;
+    }
+
+    .plan-card {
+        padding: 10px;
+    }
+
+    .plan-card h4 {
+        font-size: 13px;
+    }
+
+    .plan-card span {
+        font-size: 15px;
+    }
+
+    .continue-payment-btn {
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+.locked-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    font-size: 18px;
+    border: 2px solid rgba(255,255,255,.2);
+    box-shadow:
+            0 0 10px rgba(255,215,0,.4),
+            0 0 20px rgba(255,215,0,.2);
+}
+
+.premium-text {
+    color: gold;
+    font-weight: 700;
+}
+
+.best-value {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.popular-plan {
+    display: inline-block;
+    background: #00d26a;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.plan-card {
+    position: relative;
+}
